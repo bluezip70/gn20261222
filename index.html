@@ -1401,194 +1401,17 @@
 
         // 디자인 합치기 배지 갱신
         const badge = document.getElementById('merged-design-badge');
-        if (badge) {
-          badge.textContent = state.mergeDesign ? selectedStyle.fullTitle : '계열 기본 디자인';
-          badge.className = state.mergeDesign
-            ? 'ml-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0071E3] text-white text-xs font-medium'
-            : 'ml-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#86868B] text-white text-xs font-medium';
-        }
-
-        const designLine = state.mergeDesign ? selectedStyle.prompt : track.defaultDesign;
-        const fullPrompt = `${track.body}\n${designLine} ${track.footer}`;
-
-        const panel = document.getElementById('panel-step3');
-        panel.innerHTML = `
-          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-white/10">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-semibold text-white">${escapeHtml(track.label)}</span>
-                ${state.mergeDesign
-                  ? `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#0071E3]/25 text-[#2997FF]">+ ${escapeHtml(selectedStyle.label)} 디자인 반영</span>`
-                  : '<span class="text-[11px] font-medium text-[#86868B]">기본 디자인</span>'}
-              </div>
-              <button type="button" id="copy-s3-btn" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-semibold text-xs sm:text-sm transition">
-                완성 프롬프트 복사
-              </button>
-            </div>
-            <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">${escapeHtml(fullPrompt)}</pre>
-          </div>
-        `;
-        document.getElementById('copy-s3-btn').addEventListener('click', () => {
-          const msg = state.mergeDesign
-            ? `[${track.label} + ${selectedStyle.label}] 합본 프롬프트가 복사되었습니다.`
-            : `[${track.label}] 기본 대시보드 프롬프트가 복사되었습니다.`;
-          copyText(fullPrompt, msg);
-        });
-      }
-
-      function renderStep4() {
-        const activeIdx = state.activeTabs.step4;
-        renderTabButtons('tabs-step4', DATA.step4, activeIdx, 'bg-[#1D1D1F] text-white', (idx) => {
-          state.activeTabs.step4 = idx;
-          saveState();
-          renderStep4();
-          renderStep3(); // STEP 3 합본 프롬프트 즉시 동기화
-        });
-
-        const style = DATA.step4[activeIdx];
-        const swatchesHtml = style.swatches.map((hex) => `
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-black/[0.06] shadow-[0_1px_4px_rgba(0,0,0,0.03)] text-xs font-mono text-[#1D1D1F]">
-            <span class="w-4 h-4 rounded-full shadow-inner ring-1 ring-black/15 shrink-0" style="background-color: ${hex};"></span>
-            <span>${hex}</span>
-          </div>
-        `).join('');
-
-        const panel = document.getElementById('panel-step4');
-        panel.innerHTML = `
-          <div class="p-5 rounded-2xl bg-[#F5F5F7] mb-4 space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h4 class="text-base sm:text-lg font-bold tracking-tight text-[#1D1D1F]">${escapeHtml(style.fullTitle)}</h4>
-                <p class="text-xs text-[#6E6E73] mt-0.5">추천 계열 · <strong class="text-[#1D1D1F]">${escapeHtml(style.recommend)}</strong></p>
-              </div>
-              <a href="#step3-workbench" class="px-4 py-1.5 rounded-full bg-white hover:bg-[#E8E8ED] text-[#0066CC] border border-[#D2D2D7] text-xs font-medium transition">
-                STEP 3에서 합본 복사 ↑
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-2">${swatchesHtml}</div>
-          </div>
-
-          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
-            <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
-              <span class="text-xs font-medium text-[#A1A1A6]">디자인 문장 단독 복사</span>
-              <button type="button" id="copy-s4-btn" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">디자인 복사</button>
-            </div>
-            <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">${escapeHtml(style.prompt)}</pre>
-          </div>
-        `;
-        document.getElementById('copy-s4-btn').addEventListener('click', () => {
-          copyText(style.prompt, `[${style.fullTitle}] 디자인 프롬프트가 복사되었습니다.`);
-        });
-      }
-
-      /* -----------------------------------------------------------
-       * 7. 체크리스트 상태 및 진행률 바 업데이트
-       * ----------------------------------------------------------- */
-      function updateChecklistProgress() {
-        const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-check-id]'));
-        const total = checkboxes.length;
-        const done = checkboxes.filter((cb) => cb.checked).length;
-        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
-        const bar = document.getElementById('progress-bar');
-        const label = document.getElementById('progress-label');
-        if (bar) bar.style.width = `${pct}%`;
-        if (label) label.textContent = `${done} / ${total} 완료 (${pct}%)`;
-      }
-
-      function initChecklists() {
-        const checkboxes = document.querySelectorAll('input[type="checkbox"][data-check-id]');
-        checkboxes.forEach((cb) => {
-          const id = cb.dataset.checkId;
-          cb.checked = Boolean(state.checks[id]);
-          cb.addEventListener('change', () => {
-            state.checks[id] = cb.checked;
-            saveState();
-            updateChecklistProgress();
-          });
-        });
-        updateChecklistProgress();
-
-        const resetBtn = document.getElementById('btn-reset-checks');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', () => {
-            state.checks = {};
-            checkboxes.forEach((cb) => { cb.checked = false; });
-            saveState();
-            updateChecklistProgress();
-            showToast('모든 체크리스트가 초기화되었습니다.');
-          });
-        }
-      }
-
-      /* -----------------------------------------------------------
-       * 8. 정적 복사 버튼 & 진로 입력 바 초기화
-       * ----------------------------------------------------------- */
-      function initControls() {
-        // 정적 복사 버튼 연결
-        document.querySelectorAll('.copy-btn[data-copy-target]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const target = document.getElementById(btn.dataset.copyTarget);
-            if (target) {
-              copyText(target.textContent.trim());
-            }
-          });
-        });
-
-        // 진로/대학 입력 바
-        const inputCareer = document.getElementById('input-career');
-        const inputUniv = document.getElementById('input-univ');
-        const btnClear = document.getElementById('btn-clear-profile');
-
-        if (inputCareer) {
-          inputCareer.value = state.career;
-          inputCareer.addEventListener('input', () => {
-            state.career = inputCareer.value;
-            saveState();
-            renderSingleDynamicPrompts();
-            renderPractice1();
-            renderPractice5();
-          });
-        }
-
-        if (inputUniv) {
-          inputUniv.value = state.univ;
-          inputUniv.addEventListener('input', () => {
-            state.univ = inputUniv.value;
-            saveState();
-            renderSingleDynamicPrompts();
-          });
-        }
-
-        if (btnClear) {
-          btnClear.addEventListener('click', () => {
-            state.career = '';
-            state.univ = '';
-            if (inputCareer) inputCareer.value = '';
-            if (inputUniv) inputUniv.value = '';
-            saveState();
-            renderSingleDynamicPrompts();
-            renderPractice1();
-            renderPractice5();
-            showToast('입력한 진로·목표 대학이 초기화되었습니다.');
-          });
-        }
-
-        // STEP 4 디자인 자동 합치기 토글 연결
-        const mergeToggle = document.getElementById('toggle-merge-design');
-        if (mergeToggle) {
-          mergeToggle.checked = state.mergeDesign;
-          mergeToggle.addEventListener('change', () => {
-            state.mergeDesign = mergeToggle.checked;
-            saveState();
-            renderStep3();
-            showToast(
-              state.mergeDesign
-                ? 'STEP 4 디자인이 STEP 3 프롬프트에 자동 결합됩니다.'
-                : '계열 기본 디자인으로 전환되었습니다.'
-            );
-          });
-        }
+      // 상대 경로의 각 폴더·파일명 세그먼트를 안전하게 URL 인코딩 (한글·공백·중점 등 대응)
+      function encodeRelativePath(rawPath) {
+        const cleaned = String(rawPath || '').trim().replace(/^(\.\/)+/, '').replace(/^\/+/, '');
+        if (!cleaned) return '';
+        return './' + cleaned.split('/').filter(Boolean).map((seg) => {
+          try {
+            return encodeURIComponent(decodeURIComponent(seg));
+          } catch (_) {
+            return encodeURIComponent(seg);
+          }
+        }).join('/');
       }
 
       // Google Drive 일반 공유 주소 또는 로컬/GitHub 상대 경로를 안전한 다운로드 주소로 변환
@@ -1599,24 +1422,16 @@
         if (match && match[1]) {
           return {
             url: `https://drive.google.com/uc?export=download&id=${match[1]}`,
+            previewUrl: trimmed,
             isExternal: true
           };
         }
         const isExternal = /^https?:\/\//i.test(trimmed);
         if (isExternal) {
-          return { url: trimmed, isExternal: true };
+          return { url: trimmed, previewUrl: trimmed, isExternal: true };
         }
-        // 선행 슬래시('/pdfs/...')는 GitHub 프로젝트 저장소 경로를 깨뜨리므로 './pdfs/...'로 정규화
-        const normalized = trimmed.startsWith('./')
-          ? trimmed
-          : `./${trimmed.replace(/^\/+/, '')}`;
-        let safeUrl = normalized;
-        try {
-          safeUrl = encodeURI(decodeURI(normalized));
-        } catch (err) {
-          console.warn('상대 경로 인코딩 보정 중 경고:', err);
-        }
-        return { url: safeUrl, isExternal: false };
+        const safeUrl = encodeRelativePath(trimmed);
+        return safeUrl ? { url: safeUrl, previewUrl: safeUrl, isExternal: false } : null;
       }
 
       // 학생 공유용 GitHub Pages 주소를 계산 (siteUrl 우선, 미입력 시 github.io 현재 주소 자동 감지)
@@ -1649,7 +1464,7 @@
         const snippetCode = document.getElementById('teacher-snippet-code');
         const defaultStatusHtml = statusEl ? statusEl.innerHTML : '';
 
-        // 안내 모달 열기/닫기 (누락되어 있던 openModal 정의 복구)
+        // 교사용 설정 안내 모달 열기/닫기 (학생 다운로드 버튼에서는 절대 자동 호출하지 않음)
         function openModal(customMessage) {
           if (!modal) return;
           if (statusEl) {
@@ -1675,7 +1490,7 @@
             if (shareUrl) {
               copyText(shareUrl, '배포 사이트 주소가 복사되었습니다.');
             } else {
-              openModal('공유할 사이트 주소가 아직 설정되지 않았습니다. TEACHER_LINKS.siteUrl에 GitHub Pages 주소를 입력하거나 배포된 github.io 페이지에서 눌러 주세요.');
+              showToast('공유할 배포 주소가 아직 설정되지 않았습니다.');
             }
           });
         }
@@ -1698,64 +1513,225 @@
           });
         }
 
-        // 3분 준비 액션 버튼 연결 (PDF 1·2는 브라우저 네이티브 <a> download 링크로 즉시 실행)
+        // 3분 준비 액션 설정 및 PDF 경로 자동 탐지/검증
         const labels = {
-          pdf1: { name: 'PDF 1 (학교교육과정)', checkId: 'prep-1', fallbackName: '2026_복정고_학교교육과정.pdf' },
-          pdf2: { name: 'PDF 2 (특색사업1)', checkId: 'prep-2', fallbackName: '2026_복정고_특색사업1.pdf' }
+          pdf1: {
+            name: 'PDF 1 (학교교육과정)',
+            checkId: 'prep-1',
+            fallbackName: '2026_복정고_학교교육과정.pdf',
+            matchRegex: /curriculum|교육과정|편성|편제/i,
+            excludeRegex: /special|특색/i,
+            fallbackPaths: [
+              './pdfs/bokjeong-2026-curriculum.pdf',
+              './bokjeong-2026-curriculum.pdf',
+              './PDFs/bokjeong-2026-curriculum.pdf',
+              './pdfs/2026_복정고_학교교육과정.pdf',
+              './2026_복정고_학교교육과정.pdf',
+              './pdfs/2026학년도 복정고등학교_학교교육과정 편성·운영 및 평가에 관한 사항.pdf',
+              './2026학년도 복정고등학교_학교교육과정 편성·운영 및 평가에 관한 사항.pdf',
+              './pdfs/2026 복정고 학교교육과정.pdf',
+              './2026 복정고 학교교육과정.pdf'
+            ]
+          },
+          pdf2: {
+            name: 'PDF 2 (특색사업1)',
+            checkId: 'prep-2',
+            fallbackName: '2026_복정고_특색사업1.pdf',
+            matchRegex: /special|특색/i,
+            excludeRegex: /curriculum|교육과정|편성|편제/i,
+            fallbackPaths: [
+              './pdfs/bokjeong-2026-special1.pdf',
+              './bokjeong-2026-special1.pdf',
+              './PDFs/bokjeong-2026-special1.pdf',
+              './pdfs/2026_복정고_특색사업1.pdf',
+              './2026_복정고_특색사업1.pdf',
+              './pdfs/2026 복정고 특색사업1.pdf',
+              './2026 복정고 특색사업1.pdf'
+            ]
+          }
         };
-        const isPreviewSandbox = /^(about|blob|data):$/i.test(window.location.protocol);
 
-        // HTTP/HTTPS 배포 환경에서 실제 파일 존재 여부를 비동기로 점검해 404/경로 오류 시 안내 모달 표시
-        async function verifyPdfExists(url, pdfLabel) {
-          if (!/^https?:$/i.test(window.location.protocol)) return;
+        const isHttp = /^https?:$/i.test(window.location.protocol);
+        const isPreviewSandbox = /^(about|blob|data):$/i.test(window.location.protocol);
+        const pdfState = {};
+        let repoPdfListPromise = null;
+
+        // 실제 PDF 파일이 해당 URL에 존재하는지 확인 (404 HTML 응답 차단)
+        async function checkPdfUrlExists(url) {
           try {
-            const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
-            const contentType = (res.headers.get('content-type') || '').toLowerCase();
-            if (res.status === 404 || contentType.includes('text/html')) {
-              openModal(`${pdfLabel} 파일을 경로(${url})에서 찾을 수 없습니다. GitHub 저장소에서 index.html과 같은 위치의 pdfs/ 폴더 안에 정확한 파일명(영문·대소문자·확장자 .pdf)으로 업로드했는지와 Pages 배포 완료 여부를 확인해 주세요.`);
+            let res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+            if (res.status === 405) {
+              res = await fetch(url, {
+                method: 'GET',
+                headers: { Range: 'bytes=0-0' },
+                cache: 'no-store'
+              });
             }
-          } catch (err) {
-            // 오프라인/CORS 등 환경에서는 브라우저 기본 다운로드 동작을 방해하지 않고 경고만 남김
-            console.warn('PDF 경로 확인을 건너뜁니다:', err);
+            if (!res.ok) return false;
+            const contentType = (res.headers.get('content-type') || '').toLowerCase();
+            return !contentType.includes('text/html');
+          } catch (_) {
+            return false;
           }
         }
 
-        // TEACHER_LINKS 설정값을 실제 <a> 다운로드·새 탭 열기 링크에 동기화
-        ['pdf1', 'pdf2'].forEach((key) => {
+        // GitHub Pages 배포 환경에서 저장소 내 실제 PDF 파일 목록을 자동 조회 (파일명·폴더 불일치 복구)
+        function getGithubRepoPdfs() {
+          if (repoPdfListPromise) return repoPdfListPromise;
+          repoPdfListPromise = (async () => {
+            try {
+              let host = window.location.hostname;
+              let pathname = window.location.pathname;
+
+              if (!/\.github\.io$/i.test(host) && TEACHER_LINKS.siteUrl) {
+                const parsed = new URL(TEACHER_LINKS.siteUrl);
+                host = parsed.hostname;
+                pathname = parsed.pathname;
+              }
+              const hostMatch = host.match(/^([^.]+)\.github\.io$/i);
+              if (!hostMatch) return [];
+
+              const owner = hostMatch[1];
+              const firstSeg = pathname.split('/').filter(Boolean)[0] || '';
+              const repo = firstSeg && !firstSeg.includes('.') ? firstSeg : `${owner}.github.io`;
+              const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/HEAD?recursive=1`;
+
+              const res = await fetch(apiUrl, { cache: 'no-store' });
+              if (!res.ok) return [];
+              const data = await res.json();
+              if (!data || !Array.isArray(data.tree)) return [];
+
+              return data.tree
+                .filter((item) => item && item.type === 'blob' && /\.pdf$/i.test(item.path))
+                .map((item) => ({
+                  rawPath: item.path,
+                  encodedUrl: encodeRelativePath(item.path)
+                }))
+                .sort((a, b) => a.rawPath.localeCompare(b.rawPath));
+            } catch (err) {
+              console.warn('GitHub PDF 목록 조회를 건너뜁니다:', err);
+              return [];
+            }
+          })();
+          return repoPdfListPromise;
+        }
+
+        // 링크 요소의 href/download 속성을 최신 상태로 반영
+        function applyLinkUrls(key, url, previewUrl, isExternal) {
           const info = labels[key];
-          const resolved = resolveDownloadUrl(TEACHER_LINKS[key]);
           const dlLink = document.querySelector(`a[data-prep-action="${key}"]`);
           const previewLink = document.querySelector(`a[data-prep-preview="${key}"]`);
 
           if (dlLink) {
-            if (!resolved) {
+            if (!url) {
               dlLink.removeAttribute('href');
               dlLink.removeAttribute('download');
-            } else if (resolved.isExternal) {
-              dlLink.setAttribute('href', resolved.url);
+            } else if (isExternal) {
+              dlLink.setAttribute('href', url);
               dlLink.removeAttribute('download');
               dlLink.setAttribute('target', '_blank');
               dlLink.setAttribute('rel', 'noopener noreferrer');
             } else {
-              dlLink.setAttribute('href', resolved.url);
+              dlLink.setAttribute('href', url);
               dlLink.setAttribute('download', info.fallbackName);
               dlLink.removeAttribute('target');
             }
           }
 
           if (previewLink) {
-            if (!resolved) {
+            if (!previewUrl) {
               previewLink.removeAttribute('href');
             } else {
-              // Google Drive 변환 URL 대신 원본 링크를 새 탭으로 열 수 있도록 처리
-              previewLink.setAttribute('href', resolved.isExternal ? (TEACHER_LINKS[key] || '').trim() : resolved.url);
+              previewLink.setAttribute('href', previewUrl);
             }
           }
+        }
+
+        // 같은 도메인(GitHub Pages)의 PDF는 Blob으로 안전하게 내려받아 '사이트에서 사용할 수 없는 파일' 오류 방지
+        function triggerLocalDownload(url, filename) {
+          const tempLink = document.createElement('a');
+          tempLink.href = url;
+          tempLink.download = filename;
+          tempLink.style.display = 'none';
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          document.body.removeChild(tempLink);
+        }
+
+        // PDF 1·2의 실제 접근 가능한 경로를 백그라운드에서 자동 확인
+        async function resolveAndVerifyPdf(key) {
+          const info = labels[key];
+          const configured = resolveDownloadUrl(TEACHER_LINKS[key]);
+
+          if (!configured) {
+            pdfState[key] = { status: 'missing', url: '', previewUrl: '' };
+            applyLinkUrls(key, '', '', false);
+            return pdfState[key];
+          }
+
+          if (configured.isExternal) {
+            pdfState[key] = { status: 'external', url: configured.url, previewUrl: configured.previewUrl };
+            applyLinkUrls(key, configured.url, configured.previewUrl, true);
+            return pdfState[key];
+          }
+
+          // file:// 로컬 열람 또는 미리보기 샌드박스에서는 fetch 검증 생략
+          if (!isHttp) {
+            pdfState[key] = { status: isPreviewSandbox ? 'sandbox' : 'local', url: configured.url, previewUrl: configured.previewUrl };
+            applyLinkUrls(key, configured.url, configured.previewUrl, false);
+            return pdfState[key];
+          }
+
+          // 1단계: 설정된 경로 및 흔한 경로 후보(한글 NFC/NFD 포함) 점검
+          const candidateSet = new Set([configured.url]);
+          info.fallbackPaths.forEach((p) => {
+            candidateSet.add(encodeRelativePath(p));
+            if (typeof p.normalize === 'function') {
+              candidateSet.add(encodeRelativePath(p.normalize('NFC')));
+              candidateSet.add(encodeRelativePath(p.normalize('NFD')));
+            }
+          });
+
+          for (const candidateUrl of candidateSet) {
+            if (!candidateUrl) continue;
+            if (await checkPdfUrlExists(candidateUrl)) {
+              pdfState[key] = { status: 'ready', url: candidateUrl, previewUrl: candidateUrl };
+              applyLinkUrls(key, candidateUrl, candidateUrl, false);
+              return pdfState[key];
+            }
+          }
+
+          // 2단계: GitHub 저장소 트리를 조회해 실제 업로드된 PDF 경로 자동 매칭
+          const repoPdfs = await getGithubRepoPdfs();
+          if (repoPdfs.length > 0) {
+            const matched = repoPdfs.find((f) => info.matchRegex.test(f.rawPath) && !info.excludeRegex.test(f.rawPath))
+              || repoPdfs.find((f) => info.matchRegex.test(f.rawPath))
+              || (key === 'pdf1' ? repoPdfs[0] : repoPdfs[1]);
+
+            if (matched && await checkPdfUrlExists(matched.encodedUrl)) {
+              pdfState[key] = { status: 'ready', url: matched.encodedUrl, previewUrl: matched.encodedUrl };
+              applyLinkUrls(key, matched.encodedUrl, matched.encodedUrl, false);
+              return pdfState[key];
+            }
+          }
+
+          pdfState[key] = { status: 'missing', url: '', previewUrl: '' };
+          return pdfState[key];
+        }
+
+        // 초기 링크 세팅 및 백그라운드 검증 시작 (팝업 절대 띄우지 않음)
+        ['pdf1', 'pdf2'].forEach((key) => {
+          const configured = resolveDownloadUrl(TEACHER_LINKS[key]);
+          if (configured) {
+            applyLinkUrls(key, configured.url, configured.previewUrl, configured.isExternal);
+          }
+          const promise = resolveAndVerifyPdf(key);
+          pdfState[key] = { status: 'checking', url: configured ? configured.url : '', previewUrl: configured ? configured.previewUrl : '', promise };
         });
 
-        // 다운로드 링크 및 제미나이 노트북 열기 클릭 이벤트 처리
+        // 다운로드 링크 및 제미나이 노트북 열기 클릭 이벤트 처리 (팝업 없음)
         document.querySelectorAll('[data-prep-action]').forEach((el) => {
-          el.addEventListener('click', (e) => {
+          el.addEventListener('click', async (e) => {
             const action = el.dataset.prepAction;
             if (action === 'notebook-open') {
               autoCheckPrep('prep-3');
@@ -1764,51 +1740,75 @@
             }
 
             if (action === 'pdf1' || action === 'pdf2') {
+              const info = labels[action];
+              let current = pdfState[action];
+
               try {
-                const info = labels[action];
-                const resolved = resolveDownloadUrl(TEACHER_LINKS[action]);
-                if (!resolved) {
+                if (isPreviewSandbox) {
                   e.preventDefault();
-                  openModal(`${info.name} 주소가 아직 연결되지 않았습니다. TEACHER_LINKS.${action}에 GitHub 상대 경로(./pdfs/파일명.pdf) 또는 Google Drive 링크를 넣어 주세요.`);
+                  showToast('미리보기 화면에서는 다운로드할 수 없습니다. 배포된 웹 페이지에서 눌러 주세요.');
                   return;
                 }
-                if (!resolved.isExternal && isPreviewSandbox) {
-                  e.preventDefault();
-                  openModal(`현재 미리보기 화면에서는 로컬 파일(${resolved.url})을 내려받을 수 없습니다. GitHub 저장소에 index.html과 pdfs 폴더를 함께 업로드하거나 로컬 폴더에서 index.html을 열어 테스트해 주세요.`);
+
+                // 이미 검증 완료된 링크 또는 외부/로컬 링크는 브라우저 기본 동작으로 즉시 실행
+                if (current && (current.status === 'ready' || current.status === 'external' || current.status === 'local')) {
+                  autoCheckPrep(info.checkId);
+                  showToast(`${info.name} 다운로드를 시작합니다.`);
                   return;
                 }
-                // 브라우저 기본 <a href download> 동작을 막지 않아 즉시 다운로드가 실행됨
-                autoCheckPrep(info.checkId);
-                showToast(`${info.name} 다운로드를 시작합니다.`);
-                if (!resolved.isExternal) {
-                  verifyPdfExists(resolved.url, info.name);
+
+                // 경로 확인 중이거나 없는 경우: 팝업 없이 결과 확인 후 처리
+                e.preventDefault();
+                if (current && current.status === 'checking' && current.promise) {
+                  current = await current.promise;
+                }
+
+                if (current && current.status === 'ready' && current.url) {
+                  autoCheckPrep(info.checkId);
+                  showToast(`${info.name} 다운로드를 시작합니다.`);
+                  triggerLocalDownload(current.url, info.fallbackName);
+                } else {
+                  showToast(`${info.name} 파일을 아직 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.`);
                 }
               } catch (err) {
                 console.error('파일 다운로드 처리 오류:', err);
-                showToast('다운로드 링크를 실행하는 중 문제가 발생했습니다.');
+                showToast('다운로드 처리 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
               }
             }
           });
         });
 
-        // 보조 '새 탭 열기' 링크 클릭 이벤트 (미리보기 환경 안내 + 자동 체크)
+        // 보조 '새 탭 열기' 링크 클릭 이벤트 (팝업 없음)
         document.querySelectorAll('a[data-prep-preview]').forEach((el) => {
-          el.addEventListener('click', (e) => {
+          el.addEventListener('click', async (e) => {
             const key = el.dataset.prepPreview;
             const info = labels[key];
             if (!info) return;
-            const resolved = resolveDownloadUrl(TEACHER_LINKS[key]);
-            if (!resolved) {
+
+            let current = pdfState[key];
+
+            if (isPreviewSandbox) {
               e.preventDefault();
-              openModal(`${info.name} 주소가 아직 연결되지 않았습니다.`);
+              showToast('미리보기 화면에서는 로컬 PDF를 열 수 없습니다. 배포된 웹 페이지에서 확인해 주세요.');
               return;
             }
-            if (!resolved.isExternal && isPreviewSandbox) {
-              e.preventDefault();
-              openModal(`현재 미리보기 화면에서는 로컬 파일(${resolved.url})을 열 수 없습니다. GitHub Pages 배포 주소 또는 로컬 폴더의 index.html에서 확인해 주세요.`);
+
+            if (current && (current.status === 'ready' || current.status === 'external' || current.status === 'local')) {
+              autoCheckPrep(info.checkId);
               return;
             }
-            autoCheckPrep(info.checkId);
+
+            e.preventDefault();
+            if (current && current.status === 'checking' && current.promise) {
+              current = await current.promise;
+            }
+
+            if (current && current.status === 'ready' && current.previewUrl) {
+              autoCheckPrep(info.checkId);
+              window.open(current.previewUrl, '_blank', 'noopener,noreferrer');
+            } else {
+              showToast(`${info.name} 파일을 아직 열 수 없습니다. 잠시 후 다시 시도해 주세요.`);
+            }
           });
         });
       }
