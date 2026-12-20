@@ -217,7 +217,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pl-7">
             <div class="flex flex-wrap items-center gap-2">
               <a id="link-download-pdf1"
-                 href="./pdfs/bokjeong-2026-curriculum.pdf"
+                 href="./PDF/pdfsbokjeong-2026-curriculum.pdf"
                  download="2026_복정고_학교교육과정.pdf"
                  data-prep-action="pdf1"
                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium transition">
@@ -225,7 +225,7 @@
                 <span>PDF 1 다운로드</span>
               </a>
               <a id="link-preview-pdf1"
-                 href="./pdfs/bokjeong-2026-curriculum.pdf"
+                 href="./PDF/pdfsbokjeong-2026-curriculum.pdf"
                  target="_blank"
                  rel="noopener noreferrer"
                  data-prep-preview="pdf1"
@@ -249,7 +249,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pl-7">
             <div class="flex flex-wrap items-center gap-2">
               <a id="link-download-pdf2"
-                 href="./pdfs/bokjeong-2026-special1.pdf"
+                 href="./PDF/pdfsbokjeong-2026-special1.pdf"
                  download="2026_복정고_특색사업1.pdf"
                  data-prep-action="pdf2"
                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium transition">
@@ -257,7 +257,7 @@
                 <span>PDF 2 다운로드</span>
               </a>
               <a id="link-preview-pdf2"
-                 href="./pdfs/bokjeong-2026-special1.pdf"
+                 href="./PDF/pdfsbokjeong-2026-special1.pdf"
                  target="_blank"
                  rel="noopener noreferrer"
                  data-prep-preview="pdf2"
@@ -687,20 +687,20 @@
       </div>
 
       <p id="prep-guide-status" class="text-xs sm:text-sm text-[#6E6E73] leading-relaxed bg-[#F5F5F7] rounded-2xl p-3.5">
-        PDF 1·2 다운로드 버튼은 GitHub 저장소 내 <strong class="text-[#1D1D1F]">./pdfs/</strong> 상대 경로로 기본 세팅되어 있습니다. 아래 폴더 구조 그대로 GitHub에 업로드한 뒤 Pages를 켜면 학생들에게 공유할 수 있습니다.
+        PDF 1·2 다운로드 버튼은 GitHub 저장소 내 <strong class="text-[#1D1D1F]">./PDF/</strong> 상대 경로로 기본 세팅되어 있습니다. 아래 폴더 구조 그대로 GitHub에 업로드한 뒤 Pages를 켜면 학생들에게 공유할 수 있습니다.
       </p>
 
       <div class="rounded-2xl bg-[#F5F5F7] p-4 font-mono text-[11px] sm:text-xs leading-relaxed text-[#1D1D1F]">
-        <p class="font-sans font-semibold text-[#0071E3] mb-2">권장 GitHub 저장소 폴더 구조</p>
-        <pre class="whitespace-pre-wrap">bokjeong-ai-guide/   (GitHub 저장소 이름 예시)
-├── index.html       (이 HTML 파일을 index.html로 이름 변경)
-└── pdfs/
-    ├── bokjeong-2026-curriculum.pdf  (PDF 1: 학교교육과정)
-    └── bokjeong-2026-special1.pdf    (PDF 2: 특색사업1)</pre>
+        <p class="font-sans font-semibold text-[#0071E3] mb-2">현재 적용된 GitHub 저장소 폴더 구조</p>
+        <pre class="whitespace-pre-wrap">gn20261222/
+├── index.html
+└── PDF/
+    ├── pdfsbokjeong-2026-curriculum.pdf  (PDF 1: 학교교육과정)
+    └── pdfsbokjeong-2026-special1.pdf    (PDF 2: 특색사업1)</pre>
       </div>
 
       <div class="space-y-2 text-xs sm:text-sm text-[#1D1D1F]">
-        <p><strong class="text-[#0071E3]">① 학생 공유 주소:</strong> <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded break-all">https://GitHub아이디.github.io/저장소이름/</code></p>
+        <p><strong class="text-[#0071E3]">① 학생 공유 주소:</strong> <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded break-all">https://bluezip70.github.io/gn20261222/</code></p>
         <p><strong class="text-[#0071E3]">② Pages 켜기:</strong> 저장소 <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded">Settings → Pages</code> → Branch <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded">main</code> · <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded">/ (root)</code> → Save</p>
         <p><strong class="text-[#0071E3]">③ 파일명 팁:</strong> 영문 파일명으로 올리면 주소 깨짐이 없고, 학생이 내려받을 때는 한글 파일명(<code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded">2026_복정고_학교교육과정.pdf</code>)으로 저장됩니다.</p>
       </div>
@@ -715,8 +715,8 @@
         </div>
         <pre id="teacher-snippet-code" class="whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#E5E7EB]">const TEACHER_LINKS = {
   siteUrl: 'https://bluezip70.github.io/gn20261222/',
-  pdf1: './pdfs/bokjeong-2026-curriculum.pdf',
-  pdf2: './pdfs/bokjeong-2026-special1.pdf'
+  pdf1: './PDF/pdfsbokjeong-2026-curriculum.pdf',
+  pdf2: './PDF/pdfsbokjeong-2026-special1.pdf'
 };</pre>
       </div>
 
@@ -736,25 +736,25 @@
 
       /* -----------------------------------------------------------
        * 0. GitHub Pages 배포 경로 · 교사용 공유 링크 설정
-       *    [권장 GitHub 저장소 구조]
-       *      bokjeong-ai-guide/                  (저장소 이름 예시)
-       *      ├── index.html                      (이 HTML 파일을 index.html로 업로드)
-       *      └── pdfs/
-       *          ├── bokjeong-2026-curriculum.pdf  (PDF 1: 학교교육과정)
-       *          └── bokjeong-2026-special1.pdf    (PDF 2: 특색사업1)
+       *    [현재 GitHub 저장소 구조]
+       *      gn20261222/
+       *      ├── index.html
+       *      └── PDF/
+       *          ├── pdfsbokjeong-2026-curriculum.pdf  (PDF 1: 학교교육과정)
+       *          └── pdfsbokjeong-2026-special1.pdf    (PDF 2: 특색사업1)
        *
        *    [학생 공유 사이트 주소]
-       *      https://{GitHub아이디}.github.io/{저장소이름}/
+       *      https://bluezip70.github.io/gn20261222/
        *
-       *    ※ 프로젝트 저장소 하위 경로에서도 깨지지 않도록 반드시 './pdfs/...' 상대 경로를 유지하세요.
+       *    ※ 프로젝트 저장소 하위 경로에서도 깨지지 않도록 반드시 './PDF/...' 상대 경로를 유지하세요.
        *    ※ Google Drive 공유 링크를 넣어도 자동 다운로드 URL로 변환됩니다.
        * ----------------------------------------------------------- */
       const TEACHER_LINKS = {
         // GitHub Pages 배포 주소 (비워 두면 github.io에서 열 때 현재 주소를 자동 감지해 복사)
         siteUrl: 'https://bluezip70.github.io/gn20261222/',
-        // GitHub 저장소 내 ./pdfs/ 폴더 상대 경로 (실제 PDF 파일명과 대소문자까지 일치시켜 업로드)
-        pdf1: './pdfs/bokjeong-2026-curriculum.pdf',
-        pdf2: './pdfs/bokjeong-2026-special1.pdf'
+        // GitHub 저장소 내 ./PDF/ 폴더 상대 경로 (실제 PDF 파일명과 대소문자까지 일치)
+        pdf1: './PDF/pdfsbokjeong-2026-curriculum.pdf',
+        pdf2: './PDF/pdfsbokjeong-2026-special1.pdf'
       };
 
       /* -----------------------------------------------------------
@@ -1401,6 +1401,189 @@
 
         // 디자인 합치기 배지 갱신
         const badge = document.getElementById('merged-design-badge');
+        if (badge) {
+          badge.textContent = state.mergeDesign ? selectedStyle.label : '계열 기본 디자인';
+        }
+
+        const designSentence = state.mergeDesign ? selectedStyle.prompt : track.defaultDesign;
+        const combinedPrompt = `${track.body}\n${designSentence}\n${track.footer}`;
+
+        const panel = document.getElementById('panel-step3');
+        if (!panel) return;
+
+        panel.innerHTML = `
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-[#A1A1A6]">${escapeHtml(track.label)} 대시보드 프롬프트</span>
+                ${state.mergeDesign ? `<span class="px-2 py-0.5 rounded-full bg-[#0071E3]/25 text-[#60A5FA] text-[11px] font-medium">+ ${escapeHtml(selectedStyle.label)}</span>` : ''}
+              </div>
+              <button type="button" id="copy-s3-btn" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">전체 프롬프트 복사</button>
+            </div>
+            <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">${escapeHtml(combinedPrompt)}</pre>
+          </div>
+        `;
+
+        const copyBtn = document.getElementById('copy-s3-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            copyText(combinedPrompt, `[${track.label}] 대시보드 프롬프트가 복사되었습니다.`);
+          });
+        }
+      }
+
+      function renderStep4() {
+        const activeIdx = state.activeTabs.step4;
+        renderTabButtons('tabs-step4', DATA.step4, activeIdx, 'bg-[#1D1D1F] text-white', (idx) => {
+          state.activeTabs.step4 = idx;
+          saveState();
+          renderStep4();
+          renderStep3();
+        });
+
+        const styleItem = DATA.step4[activeIdx];
+        const panel = document.getElementById('panel-step4');
+        if (!panel) return;
+
+        const swatchesHtml = styleItem.swatches.map((hex) => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.06] text-[11px] font-mono text-[#1D1D1F]">
+            <span class="w-3 h-3 rounded-full border border-black/15" style="background-color:${escapeHtml(hex)};"></span>
+            <span>${escapeHtml(hex)}</span>
+          </span>
+        `).join('');
+
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h4 class="text-base sm:text-lg font-bold text-[#1D1D1F]">${escapeHtml(styleItem.fullTitle)}</h4>
+              <p class="text-xs text-[#6E6E73] mt-0.5">추천 계열: ${escapeHtml(styleItem.recommend)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">${swatchesHtml}</div>
+          </div>
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
+              <span class="text-xs font-medium text-[#A1A1A6]">${escapeHtml(styleItem.fullTitle)} 디자인 문구</span>
+              <button type="button" id="copy-s4-btn" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">디자인만 복사</button>
+            </div>
+            <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">${escapeHtml(styleItem.prompt)}</pre>
+          </div>
+        `;
+
+        const copyBtn = document.getElementById('copy-s4-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            copyText(styleItem.prompt, `[${styleItem.label}] 디자인 스타일이 복사되었습니다.`);
+          });
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 7. 입력 컨트롤, 정적 복사 버튼, 체크리스트 및 진행률 관리
+       * ----------------------------------------------------------- */
+      function initControls() {
+        const careerInput = document.getElementById('input-career');
+        const univInput = document.getElementById('input-univ');
+        const clearBtn = document.getElementById('btn-clear-profile');
+        const mergeToggle = document.getElementById('toggle-merge-design');
+
+        if (careerInput) {
+          careerInput.value = state.career;
+          careerInput.addEventListener('input', () => {
+            state.career = careerInput.value;
+            saveState();
+            renderSingleDynamicPrompts();
+            renderPractice1();
+            renderPractice5();
+          });
+        }
+
+        if (univInput) {
+          univInput.value = state.univ;
+          univInput.addEventListener('input', () => {
+            state.univ = univInput.value;
+            saveState();
+            renderSingleDynamicPrompts();
+          });
+        }
+
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            state.career = '';
+            state.univ = '';
+            if (careerInput) careerInput.value = '';
+            if (univInput) univInput.value = '';
+            saveState();
+            renderSingleDynamicPrompts();
+            renderPractice1();
+            renderPractice5();
+            showToast('진로 및 목표 대학 설정이 초기화되었습니다.');
+          });
+        }
+
+        if (mergeToggle) {
+          mergeToggle.checked = state.mergeDesign;
+          mergeToggle.addEventListener('change', () => {
+            state.mergeDesign = mergeToggle.checked;
+            saveState();
+            renderStep3();
+          });
+        }
+
+        // 정적 복사 버튼 일괄 연결
+        document.querySelectorAll('.copy-btn[data-copy-target]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.copyTarget;
+            const targetEl = targetId ? document.getElementById(targetId) : null;
+            if (targetEl) {
+              copyText(targetEl.textContent.trim(), '프롬프트가 복사되었습니다.');
+            }
+          });
+        });
+      }
+
+      function updateProgressUI() {
+        const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-check-id]'));
+        const total = boxes.length;
+        const done = boxes.filter((cb) => cb.checked).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const labelEl = document.getElementById('progress-label');
+        const barEl = document.getElementById('progress-bar');
+        if (labelEl) labelEl.textContent = `${done} / ${total} 완료 (${pct}%)`;
+        if (barEl) barEl.style.width = `${pct}%`;
+      }
+
+      function initChecklists() {
+        const boxes = document.querySelectorAll('input[type="checkbox"][data-check-id]');
+        boxes.forEach((cb) => {
+          const id = cb.dataset.checkId;
+          cb.checked = Boolean(state.checks[id]);
+          cb.addEventListener('change', () => {
+            state.checks[id] = cb.checked;
+            saveState();
+            updateProgressUI();
+          });
+        });
+
+        const resetBtn = document.getElementById('btn-reset-checks');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.checks = {};
+            boxes.forEach((cb) => {
+              cb.checked = false;
+            });
+            saveState();
+            updateProgressUI();
+            showToast('모든 체크리스트가 초기화되었습니다.');
+          });
+        }
+
+        updateProgressUI();
+      }
+
+      /* -----------------------------------------------------------
+       * 8. PDF 다운로드 경로 검증 및 3분 준비 액션
+       * ----------------------------------------------------------- */
       // 상대 경로의 각 폴더·파일명 세그먼트를 안전하게 URL 인코딩 (한글·공백·중점 등 대응)
       function encodeRelativePath(rawPath) {
         const cleaned = String(rawPath || '').trim().replace(/^(\.\/)+/, '').replace(/^\/+/, '');
@@ -1522,15 +1705,14 @@
             matchRegex: /curriculum|교육과정|편성|편제/i,
             excludeRegex: /special|특색/i,
             fallbackPaths: [
+              './PDF/pdfsbokjeong-2026-curriculum.pdf',
+              './PDF/bokjeong-2026-curriculum.pdf',
+              './pdfs/pdfsbokjeong-2026-curriculum.pdf',
               './pdfs/bokjeong-2026-curriculum.pdf',
+              './pdfsbokjeong-2026-curriculum.pdf',
               './bokjeong-2026-curriculum.pdf',
-              './PDFs/bokjeong-2026-curriculum.pdf',
-              './pdfs/2026_복정고_학교교육과정.pdf',
-              './2026_복정고_학교교육과정.pdf',
-              './pdfs/2026학년도 복정고등학교_학교교육과정 편성·운영 및 평가에 관한 사항.pdf',
-              './2026학년도 복정고등학교_학교교육과정 편성·운영 및 평가에 관한 사항.pdf',
-              './pdfs/2026 복정고 학교교육과정.pdf',
-              './2026 복정고 학교교육과정.pdf'
+              './PDF/2026_복정고_학교교육과정.pdf',
+              './pdfs/2026_복정고_학교교육과정.pdf'
             ]
           },
           pdf2: {
@@ -1540,13 +1722,14 @@
             matchRegex: /special|특색/i,
             excludeRegex: /curriculum|교육과정|편성|편제/i,
             fallbackPaths: [
+              './PDF/pdfsbokjeong-2026-special1.pdf',
+              './PDF/bokjeong-2026-special1.pdf',
+              './pdfs/pdfsbokjeong-2026-special1.pdf',
               './pdfs/bokjeong-2026-special1.pdf',
+              './pdfsbokjeong-2026-special1.pdf',
               './bokjeong-2026-special1.pdf',
-              './PDFs/bokjeong-2026-special1.pdf',
-              './pdfs/2026_복정고_특색사업1.pdf',
-              './2026_복정고_특색사업1.pdf',
-              './pdfs/2026 복정고 특색사업1.pdf',
-              './2026 복정고 특색사업1.pdf'
+              './PDF/2026_복정고_특색사업1.pdf',
+              './pdfs/2026_복정고_특색사업1.pdf'
             ]
           }
         };
