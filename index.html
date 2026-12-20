@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>복정고 1학년 제미나이 노트북 실습 프롬프트 가이드</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts: Inter & Noto Sans KR (Apple System Font 우선 적용) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"SF Pro Display"',
+              '"SF Pro Text"',
+              '"Apple SD Gothic Neo"',
+              '"Inter"',
+              '"Noto Sans KR"',
+              'sans-serif'
+            ],
+          },
+          colors: {
+            apple: {
+              bg: '#F5F5F7',
+              ink: '#1D1D1F',
+              gray: '#6E6E73',
+              muted: '#86868B',
+              border: '#D2D2D7',
+              subtle: '#E8E8ED',
+              blue: '#0071E3',
+              blueHover: '#0077ED',
+              link: '#0066CC'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#F5F5F7] text-[#1D1D1F] font-sans antialiased tracking-[-0.015em] selection:bg-[#0071E3]/15 selection:text-[#0071E3] overflow-x-hidden">
+
+  <!-- ==================== Apple 스타일 상단 반투명 글로벌 네비게이션 ==================== -->
+  <nav aria-label="전역 섹션 이동" class="sticky top-0 z-40 bg-[#F5F5F7]/85 backdrop-blur-xl border-b border-black/[0.06]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-12 sm:h-14 flex items-center justify-between gap-4">
+      <!-- 브랜드 마크 -->
+      <a href="#" class="shrink-0 flex items-center gap-2 text-[#1D1D1F] font-semibold text-xs sm:text-sm tracking-tight">
+        <span class="w-6 h-6 rounded-full bg-[#1D1D1F] text-white inline-flex items-center justify-center text-[11px] font-bold">B</span>
+        <span class="hidden sm:inline">복정고 AI 탐구</span>
+      </a>
+
+      <!-- 중앙 빠른 이동 링크 -->
+      <div class="flex items-center gap-4 sm:gap-7 overflow-x-auto no-scrollbar text-xs font-medium text-[#1D1D1F]/80">
+        <a href="#prep" class="shrink-0 hover:text-[#1D1D1F] transition">3분 준비</a>
+        <a href="#session1" class="shrink-0 hover:text-[#1D1D1F] transition">1차시</a>
+        <a href="#session2" class="shrink-0 hover:text-[#1D1D1F] transition">2차시</a>
+        <a href="#step3-workbench" class="shrink-0 hover:text-[#1D1D1F] transition">최종 대시보드</a>
+        <a href="#submission" class="shrink-0 hover:text-[#1D1D1F] transition">제출 체크</a>
+      </div>
+
+      <!-- 우측 애플 블루 알약형 CTA -->
+      <a href="https://notebook.google.com" target="_blank" rel="noopener noreferrer"
+         class="shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">
+        <span>노트북 열기</span>
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==================== Apple 스토어 스타일 히어로 헤더 ==================== -->
+  <header class="pt-10 pb-8 sm:pt-16 sm:pb-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <!-- 좌측: 애플 스토어 시그니처 투톤 대형 헤드라인 -->
+        <div class="max-w-2xl">
+          <p class="text-xs sm:text-sm font-semibold text-[#6E6E73] mb-3">
+            2026 복정고등학교 1학년 체험형 AI 심화 탐구 · 에듀브릿지 사회적협동조합
+          </p>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.18] text-[#1D1D1F]">
+            탐구 스튜디오.<span class="text-[#6E6E73]"> 복정고 3년 로드맵을 완성하는 가장 좋은 방법.</span>
+          </h1>
+        </div>
+
+        <!-- 우측: 애플 스토어 스페셜리스트 안내 스타일 블록 -->
+        <div class="shrink-0 lg:w-72 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bg-white shadow-sm border border-black/[0.05] flex items-center justify-center shrink-0 text-base">
+              🧭
+            </div>
+            <div class="text-xs sm:text-sm leading-snug">
+              <p class="font-semibold text-[#1D1D1F]">실습을 시작할 준비가 되셨나요?</p>
+              <a href="https://notebook.google.com" target="_blank" rel="noopener noreferrer"
+                 class="text-[#0066CC] hover:underline font-medium inline-flex items-center gap-0.5 mt-0.5">
+                제미나이 노트북 바로 접속하기 ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- 미니멀 진행률 카드 -->
+          <div class="bg-white rounded-2xl p-3.5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-black/[0.04]">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-semibold text-[#1D1D1F]">실습 진행률</span>
+              <span id="progress-label" class="font-semibold text-[#0071E3]">0 / 14 완료 (0%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#E8E8ED] rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-[#0071E3] rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apple 스토어 카테고리 셸프(빠른 이동 타일) -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-10">
+        <a href="#prep" class="group bg-white rounded-[20px] p-4 shadow-[0_2px_14px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_24px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 transition-all border border-black/[0.03] flex flex-col justify-between">
+          <span class="text-2xl mb-2">📋</span>
+          <div>
+            <p class="text-sm font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition">3분 준비</p>
+            <p class="text-[11px] text-[#6E6E73]">PDF 2종 업로드</p>
+          </div>
+        </a>
+        <a href="#session1" class="group bg-white rounded-[20px] p-4 shadow-[0_2px_14px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_24px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 transition-all border border-black/[0.03] flex flex-col justify-between">
+          <span class="text-2xl mb-2">🔎</span>
+          <div>
+            <p class="text-sm font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition">1차시</p>
+            <p class="text-[11px] text-[#6E6E73]">실습 1~5 프롬프트</p>
+          </div>
+        </a>
+        <a href="#session2" class="group bg-white rounded-[20px] p-4 shadow-[0_2px_14px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_24px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 transition-all border border-black/[0.03] flex flex-col justify-between">
+          <span class="text-2xl mb-2">✨</span>
+          <div>
+            <p class="text-sm font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition">2차시</p>
+            <p class="text-[11px] text-[#6E6E73]">요약·발표·시각화</p>
+          </div>
+        </a>
+        <a href="#step3-workbench" class="group bg-white rounded-[20px] p-4 shadow-[0_2px_14px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_24px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 transition-all border border-black/[0.03] flex flex-col justify-between">
+          <span class="text-2xl mb-2">💻</span>
+          <div>
+            <p class="text-sm font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition">대시보드</p>
+            <p class="text-[11px] text-[#6E6E73]">6계열 × 10디자인</p>
+          </div>
+        </a>
+        <a href="#submission" class="col-span-2 sm:col-span-1 group bg-[#1D1D1F] text-white rounded-[20px] p-4 shadow-[0_4px_18px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+          <span class="text-2xl mb-2">📤</span>
+          <div>
+            <p class="text-sm font-semibold text-white">최종 제출</p>
+            <p class="text-[11px] text-[#A1A1A6]">생기부 산출물 4종</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- 내 진로 맞춤 설정 카드 (Apple Store 필터 바 느낌) -->
+      <div class="mt-5 bg-white rounded-[22px] p-4 sm:p-5 shadow-[0_2px_18px_rgba(0,0,0,0.04)] border border-black/[0.04]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <p class="text-xs font-semibold text-[#1D1D1F]">
+            내 진로 맞춤 설정 <span class="font-normal text-[#6E6E73] ml-1">입력하면 모든 프롬프트의 [희망 진로]·[목표 대학]이 자동으로 채워집니다.</span>
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+          <div class="sm:col-span-6">
+            <label for="input-career" class="sr-only">내 희망 진로</label>
+            <input id="input-career" type="text" placeholder="희망 진로 입력 (예: AI 반도체 공학, 데이터 시각화)"
+                   class="w-full px-4 py-2.5 text-xs sm:text-sm bg-[#F5F5F7] border border-[#D2D2D7] rounded-xl text-[#1D1D1F] placeholder:text-[#86868B] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0071E3]/15 focus:border-[#0071E3] transition" />
+          </div>
+          <div class="sm:col-span-4">
+            <label for="input-univ" class="sr-only">목표 대학</label>
+            <input id="input-univ" type="text" placeholder="목표 대학 입력 (예: 서울대·성균관대)"
+                   class="w-full px-4 py-2.5 text-xs sm:text-sm bg-[#F5F5F7] border border-[#D2D2D7] rounded-xl text-[#1D1D1F] placeholder:text-[#86868B] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0071E3]/15 focus:border-[#0071E3] transition" />
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button id="btn-clear-profile" type="button"
+                    class="w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#1D1D1F] bg-[#F5F5F7] hover:bg-[#E8E8ED] transition">
+              초기화
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 본문 컨텐츠 ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-16">
+
+    <!-- ==================== 시작 전 3분 준비 ==================== -->
+    <section id="prep" class="scroll-mt-20">
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+        <h2 class="text-2xl sm:text-[28px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
+          시작 전 3분 준비.<span class="text-[#6E6E73]"> 필수 파일부터 확인하세요.</span>
+        </h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btn-copy-site-url" type="button" class="text-xs font-medium text-[#0066CC] hover:underline">
+            사이트 주소 복사
+          </button>
+          <span class="text-[#D2D2D7]" aria-hidden="true">|</span>
+          <button id="btn-open-prep-guide" type="button" class="text-xs font-medium text-[#0066CC] hover:underline">
+            GitHub 폴더 · 주소 설정
+          </button>
+          <span class="text-xs font-medium text-[#6E6E73]">체크 상태 자동 저장</span>
+        </div>
+      </div>
+
+      <!-- 추천: 10초 완성 템플릿 노트북 사본 만들기 배너 -->
+      <div class="mb-4 rounded-[22px] bg-[#1D1D1F] text-white p-5 sm:p-6 shadow-[0_8px_28px_rgba(0,0,0,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#2997FF]">FASTEST · 10초 준비 (추천)</p>
+          <h3 class="text-base sm:text-lg font-bold tracking-tight">PDF 2종이 담긴 노트북 한 번에 복제하기</h3>
+          <p class="text-xs sm:text-sm text-[#A1A1A6] leading-relaxed">
+            열기 → 우측 상단 <code class="px-1.5 py-0.5 rounded bg-white/10 text-white">⋮</code> → <strong class="text-white">사본 만들기(Copy)</strong>를 누르면 자료와 맞춤 지침이 그대로 내 노트에 생성됩니다.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" data-prep-action="template"
+                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-semibold transition">
+            <span>사본 노트북 열기</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+          </button>
+          <button type="button" data-prep-action="drive-folder"
+                  class="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F5F5F7] text-xs sm:text-sm font-medium transition">
+            Drive 폴더 ↗
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- PDF 1 카드 -->
+        <div class="flex flex-col justify-between gap-4 p-5 rounded-[22px] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-black/[0.04] transition">
+          <label class="flex items-start gap-3.5 cursor-pointer">
+            <input type="checkbox" data-check-id="prep-1" class="mt-1 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+            <span class="text-sm text-[#6E6E73] leading-relaxed">
+              <strong class="text-[#1D1D1F] font-semibold block mb-0.5">PDF 1 업로드</strong>
+              2026학년도 복정고등학교_학교교육과정 편성·운영 및 평가에 관한 사항.pdf
+            </span>
+          </label>
+          <div class="flex flex-wrap items-center justify-between gap-2 pl-7">
+            <button type="button" data-prep-action="pdf1"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>PDF 1 다운로드</span>
+            </button>
+            <span class="text-[11px] text-[#86868B]">다운로드 후 노트북으로 드래그</span>
+          </div>
+        </div>
+
+        <!-- PDF 2 카드 -->
+        <div class="flex flex-col justify-between gap-4 p-5 rounded-[22px] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-black/[0.04] transition">
+          <label class="flex items-start gap-3.5 cursor-pointer">
+            <input type="checkbox" data-check-id="prep-2" class="mt-1 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+            <span class="text-sm text-[#6E6E73] leading-relaxed">
+              <strong class="text-[#1D1D1F] font-semibold block mb-0.5">PDF 2 업로드</strong>
+              2026 복정고 특색사업1.pdf
+            </span>
+          </label>
+          <div class="flex flex-wrap items-center justify-between gap-2 pl-7">
+            <button type="button" data-prep-action="pdf2"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>PDF 2 다운로드</span>
+            </button>
+            <span class="text-[11px] text-[#86868B]">다운로드 후 노트북으로 드래그</span>
+          </div>
+        </div>
+
+        <!-- 접속 및 업로드 확인 카드 -->
+        <div class="flex flex-col justify-between gap-4 p-5 rounded-[22px] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-black/[0.04] transition">
+          <label class="flex items-start gap-3.5 cursor-pointer">
+            <input type="checkbox" data-check-id="prep-3" class="mt-1 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+            <span class="text-sm text-[#6E6E73] leading-relaxed">
+              <strong class="text-[#1D1D1F] font-semibold block mb-0.5">접속 및 업로드 확인</strong>
+              notebook.google.com 로그인 → 새 노트북 → PDF 2건 동시 업로드 (또는 Google Drive에서 직접 선택)
+            </span>
+          </label>
+          <div class="flex flex-wrap items-center gap-2 pl-7">
+            <a href="https://notebook.google.com" target="_blank" rel="noopener noreferrer" data-prep-action="notebook-open"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] text-xs font-medium border border-[#D2D2D7] transition">
+              <span>제미나이 노트북 열기</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 계정 권한 확인 카드 -->
+        <label class="flex items-start gap-3.5 p-5 rounded-[22px] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-black/[0.04] cursor-pointer transition">
+          <input type="checkbox" data-check-id="prep-4" class="mt-1 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+          <span class="text-sm text-[#6E6E73] leading-relaxed">
+            <strong class="text-[#1D1D1F] font-semibold block mb-0.5">계정 권한 확인</strong>
+            스튜디오 시각화(만화·인포그래픽·슬라이드·사이트) 제한 시 학교 Workspace 허용 여부 확인
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ==================== 1차시 영역 ==================== -->
+    <section id="session1" class="scroll-mt-20 space-y-6">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#0071E3] mb-1">SESSION 01</p>
+        <h2 class="text-2xl sm:text-[32px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
+          1차시.<span class="text-[#6E6E73]"> 신뢰할 수 있는 탐구 데이터 구축하기.</span>
+        </h2>
+      </div>
+
+      <!-- 실습 1: 스튜디오 [만화] (6개 탭) -->
+      <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">PRACTICE 01 · STUDIO COMIC</p>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">스튜디오 [만화] 프롬프트</h3>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">경로: 오른쪽 스튜디오 → <strong class="text-[#1D1D1F]">만화</strong> → 맞춤 설정 → <strong class="text-[#1D1D1F]">설명</strong> 칸에 붙여 넣기</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F]">6개 중 택 1</span>
+        </div>
+        <div id="tabs-practice1" class="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="실습 1 만화 탭"></div>
+        <div id="panel-practice1"></div>
+      </article>
+
+      <!-- 실습 2: 맞춤 지침 설정 -->
+      <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-8 space-y-5">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">PRACTICE 02 · CUSTOM INSTRUCTIONS</p>
+          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">맞춤 지침 설정 (고1 탐구 멘토)</h3>
+          <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">경로: 우측 상단 <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded text-[#1D1D1F] font-semibold">⋮</code> → <strong class="text-[#1D1D1F]">채팅 설정</strong> → 대화 스타일 <strong class="text-[#1D1D1F]">맞춤</strong></p>
+        </div>
+
+        <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="flex gap-1.5" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+              </span>
+              <span class="text-xs font-medium text-[#A1A1A6] ml-1">맞춤 지침 프롬프트</span>
+            </div>
+            <button type="button" data-copy-target="prompt-p2" class="copy-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">
+              복사하기
+            </button>
+          </div>
+          <pre id="prompt-p2" class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">너는 2026학년도 복정고등학교 1학년(2022 개정 교육과정·2029 대입 적용) 학생을 지도하는 고교학점제 진로·학업 설계 멘토야. 반드시 다음 규칙을 지켜 줘.
+1. 2024학년도 입학생(현 3학년, 2015 개정) 과목과 절대 섞지 말고, ‘2026학년도 입학생(1학년) 편제표’와 복정고 특색사업 문서 근거만 사용할 것.
+2. 핵심 수치(이수학점, 택 과목 수, 날짜, 기준)와 출처 근거를 먼저 밝히고 표로 정리할 것.
+3. 대학 권장과목 등 입시 기준은 업로드된 2028학년도 공개 자료를 임시 기준으로 쓰되 ‘2029학년도 시행계획(2027.4 발표 예정) 전 기준’임을 밝히고, 없는 정보는 ‘업로드된 자료에서 확인 불가’로 명시할 것.</pre>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#F5F5F7] text-xs sm:text-sm text-[#1D1D1F]">
+          <div>
+            <span class="font-semibold text-[#0071E3]">비교 질문 테스트</span>
+            <span class="text-[#6E6E73] mx-1.5">|</span>
+            <span id="prompt-p2-test" class="font-medium">2학년 때 선택할 수 있는 과목과 학점을 알려줘.</span>
+          </div>
+          <button type="button" data-copy-target="prompt-p2-test" class="copy-btn shrink-0 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#E8E8ED] text-[#1D1D1F] border border-[#D2D2D7] font-medium text-xs transition">
+            질문 복사
+          </button>
+        </div>
+      </article>
+
+      <!-- 실습 3: 웹 자료 보강 & 자동 소스 관리 (3개 탭) -->
+      <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">PRACTICE 03 · SOURCE CURATION</p>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">웹 자료 보강 &amp; 자동 소스 관리</h3>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">대학 권장과목 웹 자료 수집부터 누락 보강 · 깡통 소스 자동 정제까지</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F]">3단계 탭</span>
+        </div>
+        <div id="tabs-practice3" class="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="실습 3 소스 관리 탭"></div>
+        <div id="panel-practice3"></div>
+      </article>
+
+      <!-- 실습 4: 3관점 비교 & 각주 팩트체크 + 메모 소스화 -->
+      <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-8 space-y-5">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">PRACTICE 04 · FACT CHECK</p>
+          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">3관점 비교 &amp; 각주 팩트체크 + 메모 소스화</h3>
+          <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">경로: 가운데 채팅 입력창 → 답변 끝 인용 번호 클릭 검증 → <strong class="text-[#1D1D1F]">메모에 저장</strong></p>
+        </div>
+
+        <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="flex gap-1.5" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+              </span>
+              <span class="text-xs font-medium text-[#A1A1A6] ml-1">3관점 비교 프롬프트</span>
+            </div>
+            <button type="button" data-copy-target="prompt-p4" class="copy-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">
+              복사하기
+            </button>
+          </div>
+          <pre id="prompt-p4" data-template="true" class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]"></pre>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex items-start gap-3 p-4 rounded-2xl bg-[#F5F5F7] hover:bg-[#EFEFF2] cursor-pointer transition">
+            <input type="checkbox" data-check-id="p4-1" class="mt-1 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+            <span class="text-xs sm:text-sm text-[#6E6E73] leading-relaxed"><strong class="text-[#1D1D1F] font-semibold">팩트체크 완료:</strong> 인용 번호 3개 이상 클릭해 192학점(29+3), * 융합선택(석차등급 미산출), 공동·공유학교 명칭 대조</span>
+          </label>
+          <label class="flex items-start gap-3 p-4 rounded-2xl bg-[#F5F5F7] hover:bg-[#EFEFF2] cursor-pointer transition">
+            <input type="checkbox" data-check-id="p4-2" class="mt-1 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+            <span class="text-xs sm:text-sm text-[#6E6E73] leading-relaxed"><strong class="text-[#1D1D1F] font-semibold">메모 저장 완료:</strong> 핀 버튼(메모에 저장) 클릭 + <strong class="text-[#1D1D1F]">+ 메모</strong>에 최종 선택 과목 &amp; 이유 3줄 직접 기록</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- 실습 5: 이해와 연결 (3개 탭) -->
+      <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">PRACTICE 05 · AUDIO &amp; QUIZ</p>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">이해와 연결</h3>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">경로: 오른쪽 스튜디오 → 각 기능 선택 → 맞춤 설정</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F]">3개 탭</span>
+        </div>
+        <div id="tabs-practice5" class="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="실습 5 이해와 연결 탭"></div>
+        <div id="panel-practice5"></div>
+      </article>
+    </section>
+
+    <!-- ==================== 2차시 영역 ==================== -->
+    <section id="session2" class="scroll-mt-20 space-y-6">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#0071E3] mb-1">SESSION 02</p>
+        <h2 class="text-2xl sm:text-[32px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
+          2차시.<span class="text-[#6E6E73]"> 나만의 복정고 3년 로드맵 대시보드 완성하기.</span>
+        </h2>
+      </div>
+
+      <!-- 2차시 시작 전 정비 & 타임라인 카드 -->
+      <div class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-8 space-y-5">
+        <div class="p-4 rounded-2xl bg-[#F5F5F7] text-[#1D1D1F] text-xs sm:text-sm flex items-start gap-3">
+          <span class="text-base leading-none mt-0.5">⚙️</span>
+          <p class="leading-relaxed">
+            <strong>시작 전 3분 정비:</strong> 왼쪽 출처 패널에서 <strong>복정고 PDF 2종 + 1차시 검증 메모 + 선별 웹 자료</strong>만 체크 ON 유지하세요.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div class="p-4 rounded-2xl bg-[#F5F5F7]">
+            <span class="text-[11px] font-semibold text-[#6E6E73]">도입 · 3분</span>
+            <p class="font-bold text-[#1D1D1F] text-sm mt-1">소스 체크 정비</p>
+            <p class="text-xs text-[#6E6E73] mt-1">PDF 2종·내 메모 ON</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#F5F5F7]">
+            <span class="text-[11px] font-semibold text-[#6E6E73]">STEP 1~2 · 15분</span>
+            <p class="font-bold text-[#1D1D1F] text-sm mt-1">한 장 요약·발표안</p>
+            <p class="text-xs text-[#6E6E73] mt-1">벤토 그리드 PNG·슬라이드</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0071E3]/[0.07] border border-[#0071E3]/20">
+            <span class="text-[11px] font-semibold text-[#0071E3]">STEP 3~4 · 20분</span>
+            <p class="font-bold text-[#1D1D1F] text-sm mt-1">대시보드·디자인</p>
+            <p class="text-xs text-[#6E6E73] mt-1">사이트 만들기: HTML</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#F5F5F7]">
+            <span class="text-[11px] font-semibold text-[#6E6E73]">STEP 5~6 · 12분</span>
+            <p class="font-bold text-[#1D1D1F] text-sm mt-1">검수·연동·제출</p>
+            <p class="text-xs text-[#6E6E73] mt-1">HTML·PNG·CSV·성찰지</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1 & STEP 2 나란히 카드 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- STEP 1 -->
+        <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">STEP 01 · INFOGRAPHIC</p>
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight text-[#1D1D1F]">한 장 요약 인포그래픽</h3>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">스튜디오 → <strong class="text-[#1D1D1F]">인포그래픽</strong> → 방향 <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded text-[#1D1D1F]">가로</code> · 스타일 <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded text-[#1D1D1F]">벤토 그리드</code></p>
+          </div>
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+              <span class="text-xs font-medium text-[#A1A1A6]">인포그래픽 프롬프트</span>
+              <button type="button" data-copy-target="prompt-s1" class="copy-btn px-3.5 py-1 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">복사</button>
+            </div>
+            <pre id="prompt-s1" data-template="true" class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]"></pre>
+          </div>
+          <p class="text-xs text-[#6E6E73]">※ 생성 후 PNG 확대해서 과목명·학점 오타 여부를 꼭 검수하세요.</p>
+        </article>
+
+        <!-- STEP 2 -->
+        <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">STEP 02 · SLIDES</p>
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight text-[#1D1D1F]">슬라이드 자료 (개요 검토 ON)</h3>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">스튜디오 → <strong class="text-[#1D1D1F]">슬라이드 자료</strong> → <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded text-[#1D1D1F]">발표자 슬라이드</code> + <strong class="text-[#1D1D1F]">개요 검토 ON</strong></p>
+          </div>
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+              <span class="text-xs font-medium text-[#A1A1A6]">슬라이드 프롬프트</span>
+              <button type="button" data-copy-target="prompt-s2" class="copy-btn px-3.5 py-1 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">복사</button>
+            </div>
+            <pre id="prompt-s2" class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">복정고 1학년 진로·학업 설계 발표용으로 ① 희망 진로와 대입 요구 역량(2028 공개 자료 임시 기준, 2027.4 2029 시행계획 발표 후 보완 예정 명시), ② 2·3학년 학기별 선택과목 로드맵·절충 근거, ③ 특색 프로그램(SLAT·성남미래교육·자율주간) 연계 계획, ④ 2026 학사일정 월별 실천 목표 순으로 구성해 줘.</pre>
+          </div>
+          <p class="text-xs text-[#6E6E73]">※ 초안 목차를 1곳 이상 수정한 뒤 최종 생성하세요.</p>
+        </article>
+      </div>
+
+      <!-- STEP 3 & STEP 4 스마트 연동 워크벤치 -->
+      <div id="step3-workbench" class="scroll-mt-20 space-y-6">
+        <!-- STEP 3: 계열별 프롬프트 (6개 탭) -->
+        <article class="bg-white rounded-[26px] shadow-[0_8px_36px_rgba(0,0,0,0.06)] border border-black/[0.05] p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0071E3] mb-1">STEP 03 · FINAL BUILDER</p>
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">[최종 작품] ‘사이트 만들기:’ 계열별 프롬프트</h3>
+              <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">
+                가운데 채팅 입력창에 붙여 넣으세요. 아래 <strong class="text-[#1D1D1F]">STEP 4 디자인 스타일</strong>을 고르면 자동으로 결합됩니다.
+              </p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#0071E3]/10 text-[#0071E3]">생성 약 2~3분</span>
+          </div>
+
+          <!-- 계열 선택 탭 -->
+          <div id="tabs-step3" class="flex flex-wrap gap-2" role="tablist" aria-label="STEP 3 계열별 탭"></div>
+
+          <!-- STEP 4 디자인 자동 합치기 컨트롤 바 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#F5F5F7]">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="toggle-merge-design" type="checkbox" checked class="w-4 h-4 rounded accent-[#0071E3] cursor-pointer" />
+              <span class="text-xs sm:text-sm font-semibold text-[#1D1D1F]">
+                STEP 4 디자인 자동 합치기
+                <span id="merged-design-badge" class="ml-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#1D1D1F] text-white text-xs font-medium">벤토 그리드</span>
+              </span>
+            </label>
+            <a href="#step4-styles" class="text-xs font-medium text-[#0066CC] hover:underline">
+              10종 디자인 선택하기 ↓
+            </a>
+          </div>
+
+          <!-- STEP 3 프롬프트 출력 영역 -->
+          <div id="panel-step3"></div>
+
+          <p class="text-xs sm:text-sm text-[#6E6E73] bg-[#F5F5F7] rounded-2xl p-4">
+            <strong class="text-[#1D1D1F]">그 밖의 진로 수정 팁:</strong> 가장 비슷한 계열 탭을 복사한 뒤 ① 첫 줄 진로명 ② <code class="px-1.5 py-0.5 bg-white rounded text-[#1D1D1F] border border-[#D2D2D7]">[진로 강조]</code> 과목 목록만 내 진로로 바꿔 붙여 넣으세요.
+          </p>
+        </article>
+
+        <!-- STEP 4: 대시보드 디자인 스타일 (10개 탭 + Apple 제품 컬러 피니시 스타일) -->
+        <article id="step4-styles" class="scroll-mt-20 bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">STEP 04 · FINISH &amp; DESIGN</p>
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">
+                대시보드 디자인 스타일.<span class="text-[#6E6E73]"> 나만의 피니시를 고르세요.</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">원하는 스타일 탭을 클릭하면 컬러 팔레트와 함께 위 STEP 3 프롬프트에 자동 반영됩니다.</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F]">10종 테마</span>
+          </div>
+          <div id="tabs-step4" class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="STEP 4 디자인 스타일 탭"></div>
+          <div id="panel-step4"></div>
+        </article>
+      </div>
+
+      <!-- STEP 5 & STEP 6 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- STEP 5 -->
+        <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-7 space-y-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">STEP 05 · QUALITY CHECK</p>
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight text-[#1D1D1F]">테스트 · 저장 4단계</h3>
+          </div>
+          <div class="space-y-2.5">
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F5F5F7] hover:bg-[#EFEFF2] cursor-pointer transition">
+              <input type="checkbox" data-check-id="s5-1" class="mt-0.5 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+              <span class="text-sm text-[#6E6E73]"><strong class="text-[#1D1D1F] font-semibold">1. 새 탭 열기:</strong> 스튜디오 카드 <code class="px-1.5 py-0.5 bg-white rounded text-[#1D1D1F] text-xs">새 탭에서 열기</code>로 전체 화면 실행</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F5F5F7] hover:bg-[#EFEFF2] cursor-pointer transition">
+              <input type="checkbox" data-check-id="s5-2" class="mt-0.5 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+              <span class="text-sm text-[#6E6E73]"><strong class="text-[#1D1D1F] font-semibold">2. 필터 점검:</strong> 2-1~3-2, * 융합선택, 공동·공유학교 전환 확인</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F5F5F7] hover:bg-[#EFEFF2] cursor-pointer transition">
+              <input type="checkbox" data-check-id="s5-3" class="mt-0.5 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+              <span class="text-sm text-[#6E6E73]"><strong class="text-[#1D1D1F] font-semibold">3. 상태 복원:</strong> 체크리스트 선택 후 탭을 닫았다 다시 열어도 유지되는지 확인</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F5F5F7] hover:bg-[#EFEFF2] cursor-pointer transition">
+              <input type="checkbox" data-check-id="s5-4" class="mt-0.5 w-4 h-4 rounded accent-[#0071E3] cursor-pointer shrink-0" />
+              <span class="text-sm text-[#6E6E73]"><strong class="text-[#1D1D1F] font-semibold">4. HTML 저장:</strong> 우측 ⋮ → <code class="px-1.5 py-0.5 bg-white rounded text-[#1D1D1F] text-xs">HTML 파일 다운로드</code> (학번_이름_복정고로드맵.html)</span>
+            </label>
+          </div>
+        </article>
+
+        <!-- STEP 6 -->
+        <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">STEP 06 · EXTEND</p>
+              <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#0066CC] hover:underline">gemini.google.com ↗</a>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight text-[#1D1D1F]">방과 후 확장 (Gemini 앱 연동)</h3>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">왼쪽 <strong class="text-[#1D1D1F]">노트북</strong> → 복정고 실습 노트북 선택 (내 자료 + 실시간 웹 검색 결합)</p>
+          </div>
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+              <span class="text-xs font-medium text-[#A1A1A6]">실시간 대학 입학처 대조 프롬프트</span>
+              <button type="button" data-copy-target="prompt-s6" class="copy-btn px-3.5 py-1 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">복사</button>
+            </div>
+            <pre id="prompt-s6" data-template="true" class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]"></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 최종 제출물 체크리스트 (Apple Dark Pro 카드) ==================== -->
+    <section id="submission" class="scroll-mt-20 bg-[#1D1D1F] text-white rounded-[28px] p-7 sm:p-10 shadow-[0_14px_40px_rgba(0,0,0,0.12)]">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#2997FF] mb-1.5">FINAL SUBMISSION</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em]">
+            최종 제출.<span class="text-[#86868B]"> 생기부 기록용 산출물을 확인하세요.</span>
+          </h2>
+        </div>
+        <button id="btn-reset-checks" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-[#F5F5F7] transition">
+          체크 초기화
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] cursor-pointer transition">
+          <input type="checkbox" data-check-id="sub-1" class="w-4 h-4 rounded accent-[#2997FF] cursor-pointer shrink-0" />
+          <span class="text-sm text-[#A1A1A6]"><strong class="block text-white font-semibold">대화형 대시보드</strong>학번_이름_복정고로드맵.html</span>
+        </label>
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] cursor-pointer transition">
+          <input type="checkbox" data-check-id="sub-2" class="w-4 h-4 rounded accent-[#2997FF] cursor-pointer shrink-0" />
+          <span class="text-sm text-[#A1A1A6]"><strong class="block text-white font-semibold">한 장 요약 인포그래픽</strong>학번_이름_요약.png</span>
+        </label>
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] cursor-pointer transition">
+          <input type="checkbox" data-check-id="sub-3" class="w-4 h-4 rounded accent-[#2997FF] cursor-pointer shrink-0" />
+          <span class="text-sm text-[#A1A1A6]"><strong class="block text-white font-semibold">대시보드 요약표</strong>CSV 내보내기 파일</span>
+        </label>
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] cursor-pointer transition">
+          <input type="checkbox" data-check-id="sub-4" class="w-4 h-4 rounded accent-[#2997FF] cursor-pointer shrink-0" />
+          <span class="text-sm text-[#A1A1A6]"><strong class="block text-white font-semibold">생기부 성찰지</strong>구글 폼 작성 · 제출 완료</span>
+        </label>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Apple 스타일 미니멀 푸터 -->
+  <footer class="border-t border-[#D2D2D7]/70 bg-[#F5F5F7]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6E6E73]">
+      <p>2026 복정고등학교 1학년 체험형 AI 심화 탐구 · 제미나이 노트북 실습 가이드</p>
+      <p>Designed for Bokjeong High School</p>
+    </div>
+  </footer>
+
+  <!-- ==================== 복사·저장 알림 토스트 ==================== -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#1D1D1F]/95 text-white text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+    <span id="toast-message">완료되었습니다.</span>
+  </div>
+
+  <!-- ==================== 교사용 GitHub Pages · 링크 설정 안내 모달 (alert 대체) ==================== -->
+  <div id="prep-guide-modal" role="dialog" aria-modal="true" aria-labelledby="prep-guide-title"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[26px] bg-white p-6 sm:p-7 shadow-2xl border border-black/[0.06] space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0071E3]">GITHUB PAGES SETUP</p>
+          <h3 id="prep-guide-title" class="text-xl font-bold tracking-tight text-[#1D1D1F] mt-0.5">
+            GitHub 폴더 경로 · 배포 주소 안내
+          </h3>
+        </div>
+        <button id="btn-close-prep-guide" type="button" aria-label="닫기"
+                class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] inline-flex items-center justify-center text-sm font-semibold transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <p id="prep-guide-status" class="text-xs sm:text-sm text-[#6E6E73] leading-relaxed bg-[#F5F5F7] rounded-2xl p-3.5">
+        PDF 1·2 다운로드 버튼은 GitHub 저장소 내 <strong class="text-[#1D1D1F]">./pdfs/</strong> 상대 경로로 기본 세팅되어 있습니다. 아래 폴더 구조 그대로 GitHub에 업로드한 뒤 Pages를 켜면 학생들에게 공유할 수 있습니다.
+      </p>
+
+      <div class="rounded-2xl bg-[#F5F5F7] p-4 font-mono text-[11px] sm:text-xs leading-relaxed text-[#1D1D1F]">
+        <p class="font-sans font-semibold text-[#0071E3] mb-2">권장 GitHub 저장소 폴더 구조</p>
+        <pre class="whitespace-pre-wrap">bokjeong-ai-guide/   (GitHub 저장소 이름 예시)
+├── index.html       (이 HTML 파일을 index.html로 이름 변경)
+└── pdfs/
+    ├── bokjeong-2026-curriculum.pdf  (PDF 1: 학교교육과정)
+    └── bokjeong-2026-special1.pdf    (PDF 2: 특색사업1)</pre>
+      </div>
+
+      <div class="space-y-2 text-xs sm:text-sm text-[#1D1D1F]">
+        <p><strong class="text-[#0071E3]">① 학생 공유 주소:</strong> <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded break-all">https://GitHub아이디.github.io/저장소이름/</code></p>
+        <p><strong class="text-[#0071E3]">② Pages 켜기:</strong> 저장소 <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded">Settings → Pages</code> → Branch <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded">main</code> · <code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded">/ (root)</code> → Save</p>
+        <p><strong class="text-[#0071E3]">③ 파일명 팁:</strong> 영문 파일명으로 올리면 주소 깨짐이 없고, 학생이 내려받을 때는 한글 파일명(<code class="px-1.5 py-0.5 bg-[#F5F5F7] rounded">2026_복정고_학교교육과정.pdf</code>)으로 저장됩니다.</p>
+      </div>
+
+      <div class="rounded-2xl bg-[#1D1D1F] text-[#F5F5F7] p-4">
+        <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/10">
+          <span class="text-[11px] font-medium text-[#A1A1A6]">TEACHER_LINKS 설정 (현재 파일 적용값)</span>
+          <button id="btn-copy-teacher-snippet" type="button"
+                  class="px-3 py-1 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[11px] font-medium transition">
+            설정 복사
+          </button>
+        </div>
+        <pre id="teacher-snippet-code" class="whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#E5E7EB]">const TEACHER_LINKS = {
+  siteUrl: '', // 비워 두면 github.io 접속 시 현재 주소 자동 사용
+  pdf1: './pdfs/bokjeong-2026-curriculum.pdf',
+  pdf2: './pdfs/bokjeong-2026-special1.pdf',
+  templateNotebook: '', // (선택) 사본 허용 노트북 공유 URL
+  driveFolder: ''       // (선택) Google Drive 공유 폴더 URL
+};</pre>
+      </div>
+
+      <div class="flex justify-end">
+        <button id="btn-confirm-prep-guide" type="button"
+                class="px-5 py-2 rounded-full bg-[#1D1D1F] hover:bg-[#333336] text-white text-xs sm:text-sm font-medium transition">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 인터랙션 스크립트 ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------
+       * 0. GitHub Pages 배포 경로 · 교사용 공유 링크 설정
+       *    [권장 GitHub 저장소 구조]
+       *      bokjeong-ai-guide/                  (저장소 이름 예시)
+       *      ├── index.html                      (이 HTML 파일을 index.html로 업로드)
+       *      └── pdfs/
+       *          ├── bokjeong-2026-curriculum.pdf  (PDF 1: 학교교육과정)
+       *          └── bokjeong-2026-special1.pdf    (PDF 2: 특색사업1)
+       *
+       *    [학생 공유 사이트 주소]
+       *      https://{GitHub아이디}.github.io/{저장소이름}/
+       *
+       *    ※ 프로젝트 저장소 하위 경로에서도 깨지지 않도록 반드시 './pdfs/...' 상대 경로를 유지하세요.
+       *    ※ Google Drive 공유 링크를 넣어도 자동 다운로드 URL로 변환됩니다.
+       * ----------------------------------------------------------- */
+      const TEACHER_LINKS = {
+        // GitHub Pages 배포 주소 (비워 두면 github.io에서 열 때 현재 주소를 자동 감지해 복사)
+        // 고정하려면 예: 'https://your-id.github.io/bokjeong-ai-guide/'
+        siteUrl: '',
+        // GitHub 저장소 내 ./pdfs/ 폴더 상대 경로 (실제 PDF 파일명과 대소문자까지 일치시켜 업로드)
+        pdf1: './pdfs/bokjeong-2026-curriculum.pdf',
+        pdf2: './pdfs/bokjeong-2026-special1.pdf',
+        // (선택) PDF 2종을 미리 올린 제미나이 노트북 공유 URL (복사 허용 ON)
+        templateNotebook: '',
+        // (선택) PDF 2종이 담긴 Google Drive 공유 폴더 URL
+        driveFolder: ''
+      };
+
+      /* -----------------------------------------------------------
+       * 1. 데이터 정의 (실습 1, 3, 5 & STEP 3, 4)
+       * ----------------------------------------------------------- */
+      const DATA = {
+        // 실습 1: 만화 프롬프트 6개 탭
+        practice1: [
+          {
+            id: 'comic-1',
+            label: '규정 생존기',
+            meta: '설정: 귀여움 · 가로 · 1페이지 · 한국어',
+            prompt: () => `대상은 고1이야. 공부를 미루려는 고1 캐릭터 ‘복정이’에게 멘토 선배가 공통과목 최소 성취수준 기준을 유쾌하게 알려 주는 1페이지 학습 만화를 그려 줘.
+복정고 특색사업 문서 근거로 아래 내용을 정확히 넣어 줘:
+- 이수 기준: 성취율 40% 이상 & 출석률 2/3 이상
+- 미도달 예상 시: 학기 초~중 희망자 대상 ‘예방지도’(정서지원 프로그램 등)
+- 미도달 확정 시: ‘보충지도’(1학점당 3시수, 4학점 12시수, 총 시수의 2/3 이상 참여 시 이수)
+- 출석률만 미도달 시: ‘추가학습’(온라인 100% 가능)
+짧은 학생 말투로 쓰고, 마지막 컷에 ‘미리 챙기면 안전!’ 요약 문구를 넣어 줘.`
+          },
+          {
+            id: 'comic-2',
+            label: '오해 바로잡기',
+            meta: '설정: 기본 · 세로 · 보통 · 한국어',
+            prompt: () => `고1 학생이 3학년(2024 입학생) 선배 시간표를 따라 짜다 당황하고, 진로선생님이 2022 개정과 2015 개정의 차이를 콕 집어 주는 학원물 만화로 그려 줘.
+문서의 실제 표기와 과목명을 비교해 줘:
+- 3학년(2015 개정): 물리학Ⅰ, 정치와 법, 생활과 윤리, ‘★’ 진로선택과목
+- 1학년(2022 개정): 물리학, 정치, 법과 사회, 현대사회와 윤리, ‘*’ 사회·과학 융합선택(석차등급 미산출)
+마지막에 학점 공식(학기당 교과 29+창체 3=32학점, 3년 총 192학점, 2학년 개별선택 학기당 15학점)을 정리해 줘.`
+          },
+          {
+            id: 'comic-3',
+            label: '쟁점 토론',
+            meta: '설정: 수채화 · 가로 · 보통 · 한국어',
+            prompt: (career) => `고1 ‘${career || '[희망 진로, 예: 데이터 시각화]'}’ 지망생 머릿속에서 두 미니 캐릭터가 과목 선택을 두고 토론하는 만화로 만들어 줘.
+- 도전파: 전공 핵심 심화과목(인공지능수학, 데이터 과학, 실용 통계)과 경기공유학교(인공지능 프로그래밍 기초)로 전공 적합성 강화
+- 전략파: 내신 부담을 줄이고 탐구 깊이를 챙기는 ‘*’ 융합선택(*사회문제 탐구, *기후변화와 환경생태 등, 석차등급 미산출) 혼합
+결론에서 주인공이 절충 원칙을 세우고, 하단에 ‘대입 권장과목은 2028 공개 자료 임시 기준, 2027.4 2029 시행계획 발표 후 보완 예정’ 주석을 넣어 줘.`
+          },
+          {
+            id: 'comic-4',
+            label: '학사일정',
+            meta: '설정: 귀여움 · 세로 · 보통 · 한국어',
+            prompt: () => `복정고 1학년 학생이 2026년 1년간 학교 일정과 SLAT(매주 화 6~7교시) 특강을 따라 성장하는 청춘 웹툰 스타일로 그려 줘.
+문서의 실제 날짜를 순서대로 담아 줘:
+3/17(1인1프 계획) → 4/22~27(1차 시험)·4/28(SLAT stem-day/인문더채움) → 5/19(심폐소생술)·5/26(교육과정박람회) → 6/9(2029 대입 특강)·6/29~7/3(2차 시험) → 7/9~15(교육과정 자율주간·1학년 창체 기재) → 10/7~14(2학기 1차 시험) → 12/10~15(2학기 2차 시험)·12/24(동아리 발표회 및 축제).
+계절 배경 변화를 살리고 시험과 비교과의 균형을 응원하며 마무리해 줘.`
+          },
+          {
+            id: 'comic-5',
+            label: '미래 진로',
+            meta: '설정: 판타지 · 가로 · 보통 · 한국어',
+            prompt: (career) => `고1 학생이 시간의 문 너머 ‘미래의 나(${career || '[희망 직업명, 예: 데이터 시각화 디자이너]'})’를 만나 고교 시절 챙길 과목·활동 비밀 노트를 받는 판타지 성장 만화로 그려 줘.
+비밀 노트에는 2026 입학생(1학년) 편제표와 특색사업의 실제 항목([내 핵심 선택과목 3~4개], 성남미래교육 [인문더채움/독서토론 캠프/이공·수리계열 역량강화 중 선택], SLAT 특강, 교육과정 자율주간)만 넣어 줘.
+3학년(2015 개정) 과목은 금지하고, 마지막 컷은 도서관에서 ‘3년 학업 설계 대시보드’를 펼치며 다짐하는 장면으로 마무리해 줘.`
+          },
+          {
+            id: 'comic-6',
+            label: '학교 밖 확장',
+            meta: '설정: 기본 · 세로 · 1페이지 · 한국어',
+            prompt: () => `‘듣고 싶은 과목이 우리 학교에 없다면?’으로 시작해 복정고 학생의 학교 밖 확장 수업을 탐험 지도처럼 안내하는 1페이지 인포그래픽 만화를 그려 줘.
+문서 실제 명칭을 3개 구역으로 정확히 구분해 줘:
+- 오프라인 공동교육과정: 상담심리의 이해, 심화체육전공 실기, 드로잉
+- 온라인 공동교육과정: 국제관계의 이해, 한국사회의 이해, 고급물리학B, 고급생명과학, 보건
+- 경기공유학교: 인공지능 프로그래밍 기초
+하단에 ‘※ 개설 여부·시기는 연도별 변동 가능, 교육과정박람회와 학교 공지 확인 필수’ 안내 박스를 넣어 줘.`
+          }
+        ],
+
+        // 실습 3: 웹 자료 보강 & 자동 소스 관리 3개 탭
+        practice3: [
+          {
+            id: 'src-1',
+            label: '계열별 검색어',
+            type: 'search-table',
+            meta: '경로: 왼쪽 출처 패널 → 웹에서 출처 검색 → Fast Research',
+            rows: [
+              { field: '이공·AI/반도체', query: '2028학년도 대교협 대학별 권장과목 공학 컴퓨터 반도체학과 2022 개정' },
+              { field: '인문·상경·법정', query: '2028학년도 대교협 대학별 권장과목 경영 경제 법정 사회과학 계열 2022 개정' },
+              { field: '의생명·보건', query: '2028학년도 대교협 대학별 권장과목 의학 생명과학 간호 보건 계열 2022 개정' },
+              { field: '예체능·미디어', query: '2028학년도 대학별 권장과목 미디어 콘텐츠 디자인 심리학과 추천 선택과목' }
+            ]
+          },
+          {
+            id: 'src-2',
+            label: '누락 정보 보강',
+            type: 'prompt',
+            meta: '경로: 가운데 채팅 입력창',
+            prompt: () => `첨부된 소스들을 검토하고 정보의 누락된 부분이 있는지 분석해.
+특히, 이 주제를 온전히 이해하기 위해 필수적이나 현재 소스에서 누락된 핵심 정보나 맥락이 무엇인지 구체적으로 정리해.
+그리고 나서 웹에서 관련 자료를 찾은 후, 소스에 바로 추가할 수 있게 실행해.`
+          },
+          {
+            id: 'src-3',
+            label: '불필요 소스 제거',
+            type: 'prompt',
+            meta: '경로: 가운데 채팅 입력창 → 표에 나온 깡통·광고 소스는 왼쪽 패널에서 체크 해제/삭제',
+            prompt: () => `업로드된 소스 전체를 검토해서 즉시 제거해야 할 불필요한 소스를 골라내.
+[검토 원칙] 모든 소스에 실제 본문 텍스트가 있는지 확인하고, 핵심 내용을 1문장으로 요약해 아래 제거 기준에 엄격히 판단할 것.
+[즉시 제거 기준]
+- 본문 없이 메뉴·태그·링크만 수집된 깡통 소스
+- 주제와 명확히 엇나가는 소스
+- 다른 소스와 핵심 내용이 중복되는 소스
+- 제목과 본문이 달라 검색 정확도를 떨어뜨리는 소스
+[답변 형식] 즉시 제거할 소스만 표로 출력 (유지/애매한 소스 제외):
+소스 번호 | 제목 | 확인된 실제 본문 요약(또는 누락 상태) | 불필요 이유(짧고 구체적으로)`
+          }
+        ],
+
+        // 실습 5: 이해와 연결 3개 탭
+        practice5: [
+          {
+            id: 'conn-1',
+            label: '플래시카드',
+            meta: '미션: 카드 10장 풀기 → 헷갈린 2장 [설명] 클릭해 원문 대조 → 안전 수칙 2가지 + 메모 저장',
+            prompt: () => `복정고 교육과정과 특색사업 문서에서 고1 필수 규정인 고교학점제 이수 기준(총 학점, 최소 성취수준 성취율·출석률, 보충지도 시수), 석차등급 미산출 과목 규칙, SLAT·교육과정 자율주간 생기부 기재 영역 중심으로 핵심 플래시카드를 만들어 줘.`
+          },
+          {
+            id: 'conn-2',
+            label: '오디오 (몰입형)',
+            meta: '설정: AI 오디오 오버뷰 → 맞춤 설정 → 몰입형',
+            prompt: () => `고민에 빠진 고등학생 청취자가 생방송 전화 연결을 통해 진로 상담가와 통화하며 2025년(2022 개정) 고교학점제 속에서 자신에게 맞는 선택 과목과 공강 시간 활용법을 찾아나간다.`
+          },
+          {
+            id: 'conn-3',
+            label: '오디오·동영상 (토론)',
+            meta: '설정: AI 오디오 오버뷰 또는 AI 동영상 오버뷰 → 맞춤 설정 → 형식 [토론]',
+            prompt: (career) => `복정고 1학년 ${career || '[희망 진로]'} 지망생의 2·3학년 과목 선택을 두고, ‘내신 부담이 커도 전공 핵심 심화과목과 경기공유학교·공동교육과정을 도전해야 한다’는 입장과 ‘*융합선택과 안정적 과목을 섞어 학업 균형을 맞춰야 한다’는 입장으로 문서 근거를 바탕으로 찬반 토론해 줘.`
+          }
+        ],
+
+        // STEP 3: 계열별 대시보드 6개 탭 (body + defaultDesign 분리해 STEP 4 자동 합치기 지원)
+        step3: [
+          {
+            id: 'track-1',
+            label: '이공·AI·반도체',
+            body: `사이트 만들기: 복정고 1학년 ‘AI·반도체 공학’ 지망생용 3년 고교학점제·진로 탐구 대화형 대시보드를 한국어로 만들어 줘. 2026 입학생(1학년, 2022 개정) 편제표·특색사업 문서 근거만 쓰고 3학년(2015 개정) 과목은 금지해.
+[필수 기능 4가지]
+1. 상단 지표 카드 4개: 3년 총 192학점, 1학년 학기당 32학점(교과 29+창체 3), 최소 성취수준(성취율 40%·출석률 2/3 이상), 내 핵심 선택과목 수.
+2. 학기(2-1~3-2)×유형(일반/진로, *석차등급 미산출 융합, 공동·경기공유학교) 조합 필터로 과목·학점·선택 이유 전환 표시 (3-1 지정 ‘확률과 통계’ 배지 + 공동/공유학교 ‘개설 여부 매년 변동 가능’ 안내).
+3. 2026 실제 일정 체크리스트(진행률 바): SLAT 반도체·플라즈마(3/31), AI반도체 포토·증착(4/7, 4/14)·3D프린터(4/14)·stem-day(4/28)·1차 시험(4/22~27), 교육과정박람회(5/26), stem-day(6/2, 6/16)·2029 대입 특강(6/9)·2차 시험(6/29~7/3), 자율주간(7/9~15), 2학기 1차(10/7~14)·2차(12/10~15)·동아리 축제(12/24).
+4. 학업 설계 요약표 CSV 내보내기(학기, 과목명, 과목유형, 학점, 선택이유).
+[진로 강조] 기하·물리학·화학(2-1), 인공지능수학·역학과 에너지·물질과 에너지(2-2), 미적분Ⅱ·전자기와 양자·화학 반응의 세계·인공지능 기초·지식 재산 일반(3-1), 수학과제 탐구·데이터 과학·창의공학 설계·*융합과학 탐구(3-2), 온라인 공동(고급물리학B), 경기공유학교(인공지능 프로그래밍 기초), 성남미래교육(이공·수리계열 역량강화).`,
+            defaultDesign: `디자인은 짙은 네이비·시안 블루 톤 카드로 구성해 줘.`,
+            footer: `하단에 ‘대입 권장과목은 2028 공개 자료 임시 기준, 2027.4 2029 시행계획으로 보완 예정’ 문구를 넣어 줘.`
+          },
+          {
+            id: 'track-2',
+            label: '의생명·간호·보건',
+            body: `사이트 만들기: 복정고 1학년 ‘의생명·간호·보건’ 지망생용 3년 고교학점제·진로 탐구 대화형 대시보드를 한국어로 만들어 줘. 2026 입학생(1학년, 2022 개정) 편제표·특색사업 문서 근거만 쓰고 3학년(2015 개정) 과목은 금지해.
+[필수 기능 4가지]
+1. 상단 지표 카드 4개: 3년 총 192학점, 1학년 학기당 32학점(교과 29+창체 3), 최소 성취수준(성취율 40%·출석률 2/3 이상), 내 핵심 선택과목 수.
+2. 학기(2-1~3-2)×유형(일반/진로, *석차등급 미산출 융합, 공동·경기공유학교) 조합 필터로 과목·학점·선택 이유 전환 표시 (3-1 지정 ‘확률과 통계’ 배지 + 공동/공유학교 ‘개설 여부 매년 변동 가능’ 안내).
+3. 2026 실제 일정 체크리스트(진행률 바): stem-day(4/28)·1차 시험(4/22~27), 심폐소생술(5/19)·교육과정박람회(5/26), stem-day(6/2, 6/16)·2029 대입 특강(6/9)·2차 시험(6/29~7/3), 자율주간(7/9~15), 2학기 1차(10/7~14)·2차(12/10~15)·동아리 축제(12/24).
+4. 학업 설계 요약표 CSV 내보내기(학기, 과목명, 과목유형, 학점, 선택이유).
+[진로 강조] 화학·생명과학·윤리와 사상(2-1), 물질과 에너지·생물의 유전·현대사회와 윤리(2-2), 미적분Ⅱ·화학 반응의 세계·세포와 물질대사·융합과학 탐구(3-1), 수학과제 탐구·실용 통계·*윤리 문제 탐구·*기후변화와 환경생태·*과학의 역사와 문화(3-2), 온라인 공동(고급생명과학·보건), 3학년 희망 목표 ‘과학 창의융합 학교(뇌과학·AI 데이터 분석)’.`,
+            defaultDesign: `디자인은 딥 틸(청록)·화이트 톤 카드로 구성해 줘.`,
+            footer: `하단에 ‘대입 권장과목은 2028 공개 자료 임시 기준, 2027.4 2029 시행계획으로 보완 예정’ 문구를 넣어 줘.`
+          },
+          {
+            id: 'track-3',
+            label: '경영·경제·금융',
+            body: `사이트 만들기: 복정고 1학년 ‘경영·경제·금융’ 지망생용 3년 고교학점제·진로 탐구 대화형 대시보드를 한국어로 만들어 줘. 2026 입학생(1학년, 2022 개정) 편제표·특색사업 문서 근거만 쓰고 3학년(2015 개정) 과목은 금지해.
+[필수 기능 4가지]
+1. 상단 지표 카드 4개: 3년 총 192학점, 1학년 학기당 32학점(교과 29+창체 3), 최소 성취수준(성취율 40%·출석률 2/3 이상), 내 핵심 선택과목 수.
+2. 학기(2-1~3-2)×유형(일반/진로, *석차등급 미산출 융합, 공동·경기공유학교) 조합 필터로 과목·학점·선택 이유 전환 표시 (3-1 지정 ‘확률과 통계’ 배지 + 공동/공유학교 ‘개설 여부 매년 변동 가능’ 안내).
+3. 2026 실제 일정 체크리스트(진행률 바): 인문더채움(4/28)·1차 시험(4/22~27), 교육과정박람회(5/26), 인문더채움(6/2, 6/16)·2029 대입 특강(6/9)·2차 시험(6/29~7/3), 인문과학교과캠프 독서토론(7/7)·자율주간(7/9~15), 2학기 1차(10/7~14)·2차(12/10~15)·동아리 축제(12/24).
+4. 학업 설계 요약표 CSV 내보내기(학기, 과목명, 과목유형, 학점, 선택이유).
+[진로 강조] 경제·정치·세계 문화와 영어(2-1), 인공지능수학·법과 사회·사회와 문화·세계시민과 지리(2-2), 경제수학·심화 영어 독해와 작문·*사회문제 탐구·지식 재산 일반·인공지능 기초(3-1), 실용 통계·수학과제 탐구·*금융과 경제생활·데이터 과학·영어발표와 토론(3-2), 온라인 공동(국제관계의 이해·한국사회의 이해), 성남미래교육(인문더채움·사회계열 역량강화·1학년 독서토론 캠프).`,
+            defaultDesign: `디자인은 포레스트 그린·네이비·골드 포인트 카드로 구성해 줘.`,
+            footer: `하단에 ‘대입 권장과목은 2028 공개 자료 임시 기준, 2027.4 2029 시행계획으로 보완 예정’ 문구를 넣어 줘.`
+          },
+          {
+            id: 'track-4',
+            label: '법정·행정·외교',
+            body: `사이트 만들기: 복정고 1학년 ‘법정·행정·외교’ 지망생용 3년 고교학점제·진로 탐구 대화형 대시보드를 한국어로 만들어 줘. 2026 입학생(1학년, 2022 개정) 편제표·특색사업 문서 근거만 쓰고 3학년(2015 개정) 과목은 금지해.
+[필수 기능 4가지]
+1. 상단 지표 카드 4개: 3년 총 192학점, 1학년 학기당 32학점(교과 29+창체 3), 최소 성취수준(성취율 40%·출석률 2/3 이상), 내 핵심 선택과목 수.
+2. 학기(2-1~3-2)×유형(일반/진로, *석차등급 미산출 융합, 공동·경기공유학교) 조합 필터로 과목·학점·선택 이유 전환 표시 (3-1 지정 ‘화법과 언어’·‘영어독해와 작문’ 배지 + 공동/공유학교 ‘개설 여부 매년 변동 가능’ 안내).
+3. 2026 실제 일정 체크리스트(진행률 바): 인문더채움(4/28)·1차 시험(4/22~27), 교육과정박람회(5/26), 인문더채움(6/2, 6/16)·2029 대입 특강(6/9)·2차 시험(6/29~7/3), 인문과학교과캠프 독서토론(7/7)·자율주간(7/9~15), 2학기 1차(10/7~14)·2차(12/10~15)·동아리 축제(12/24).
+4. 학업 설계 요약표 CSV 내보내기(학기, 과목명, 과목유형, 학점, 선택이유).
+[진로 강조] 정치·경제·세계사·윤리와 사상(2-1), 법과 사회·사회와 문화·세계시민과 지리·동아시아 역사 기행·현대사회와 윤리(2-2), 독서토론과 글쓰기·인문학과 윤리·도시의 미래 탐구·*사회문제 탐구·*역사로 탐구하는 현대세계(3-1), 언어생활탐구·영어발표와 토론·*윤리 문제 탐구·*여행지리(3-2), 온라인 공동(국제관계의 이해·한국사회의 이해), 성남미래교육(인문더채움·그림책토론·독서토론 캠프·인문사회 역량강화).`,
+            defaultDesign: `디자인은 네이비·버건디 포인트 카드로 구성해 줘.`,
+            footer: `하단에 ‘대입 권장과목은 2028 공개 자료 임시 기준, 2027.4 2029 시행계획으로 보완 예정’ 문구를 넣어 줘.`
+          },
+          {
+            id: 'track-5',
+            label: '심리·교육·상담',
+            body: `사이트 만들기: 복정고 1학년 ‘심리·교육·상담’ 지망생용 3년 고교학점제·진로 탐구 대화형 대시보드를 한국어로 만들어 줘. 2026 입학생(1학년, 2022 개정) 편제표·특색사업 문서 근거만 쓰고 3학년(2015 개정) 과목은 금지해.
+[필수 기능 4가지]
+1. 상단 지표 카드 4개: 3년 총 192학점, 1학년 학기당 32학점(교과 29+창체 3), 최소 성취수준(성취율 40%·출석률 2/3 이상), 내 핵심 선택과목 수.
+2. 학기(2-1~3-2)×유형(일반/진로, *석차등급 미산출 융합, 공동·경기공유학교) 조합 필터로 과목·학점·선택 이유 전환 표시 (3-1 지정 ‘확률과 통계’·‘화법과 언어’ 배지 + 공동/공유학교 ‘개설 여부 매년 변동 가능’ 안내).
+3. 2026 실제 일정 체크리스트(진행률 바): 인문더채움(4/28)·1차 시험(4/22~27), 소통!힐링캠프(5/12)·교육과정박람회(5/26), 인문더채움(6/2, 6/16)·2029 대입 특강(6/9)·2차 시험(6/29~7/3), 인문과학교과캠프 독서토론(7/7)·자율주간(7/9~15), 2학기 1차(10/7~14)·2차(12/10~15)·동아리 축제(12/24).
+4. 학업 설계 요약표 CSV 내보내기(학기, 과목명, 과목유형, 학점, 선택이유).
+[진로 강조] 윤리와 사상·문학과 영상·한국지리 탐구(2-1), 사회와 문화·현대사회와 윤리·주제탐구독서(2-2), 독서토론과 글쓰기·인문학과 윤리·*사회문제 탐구·매체의사소통(3-1), 실용 통계·언어생활탐구·*윤리 문제 탐구·수학과 문화(3-2), 오프라인 공동(상담심리의 이해)·온라인 공동(한국사회의 이해), 성남미래교육(그림책토론·학생주도 프로젝트 봉사·졸업생 멘토링·대작 완독).`,
+            defaultDesign: `디자인은 웜 인디고·앰버 포인트 카드로 구성해 줘.`,
+            footer: `하단에 ‘대입 권장과목은 2028 공개 자료 임시 기준, 2027.4 2029 시행계획으로 보완 예정’ 문구를 넣어 줘.`
+          },
+          {
+            id: 'track-6',
+            label: '미디어·디자인',
+            body: `사이트 만들기: 복정고 1학년 ‘미디어·콘텐츠·디자인’ 지망생용 3년 고교학점제·진로 탐구 대화형 대시보드를 한국어로 만들어 줘. 2026 입학생(1학년, 2022 개정) 편제표·특색사업 문서 근거만 쓰고 3학년(2015 개정) 과목은 금지해.
+[필수 기능 4가지]
+1. 상단 지표 카드 4개: 3년 총 192학점, 1학년 학기당 32학점(교과 29+창체 3), 최소 성취수준(성취율 40%·출석률 2/3 이상), 내 핵심 선택과목 수.
+2. 학기(2-1~3-2)×유형(일반/진로, *석차등급 미산출 융합, 공동·경기공유학교) 조합 필터로 과목·학점·선택 이유 전환 표시 (3-1 지정 ‘화법과 언어’·‘영어독해와 작문’ 배지 + 공동/공유학교 ‘개설 여부 매년 변동 가능’ 안내).
+3. 2026 실제 일정 체크리스트(진행률 바): 3D 스캐너·프린터 체험(4/14)·인문더채움(4/28)·1차 시험(4/22~27), 교육과정박람회(5/26), 인문더채움(6/2, 6/16)·2029 대입 특강(6/9)·2차 시험(6/29~7/3), 자율주간(7/9~15), 2학기 1차(10/7~14)·2차(12/10~15)·동아리 발표회 및 축제(12/24).
+4. 학업 설계 요약표 CSV 내보내기(학기, 과목명, 과목유형, 학점, 선택이유).
+[진로 강조] 문학과 영상·세계 문화와 영어(2-1), 미디어 영어·주제탐구독서·사회와 문화(2-2), 매체의사소통·미술/음악·지식 재산 일반·인공지능 기초(3-1), 문학과 매체·미술과 매체/음악과 미디어·영어발표와 토론·창의공학 설계·일본/중국 문화(3-2), 오프라인 공동(드로잉), 방송부 동아리, 2학년 목표 ‘미디어비평 캠프’.`,
+            defaultDesign: `디자인은 차콜·코랄 포인트 카드로 구성해 줘.`,
+            footer: `하단에 ‘대입 권장과목은 2028 공개 자료 임시 기준, 2027.4 2029 시행계획으로 보완 예정’ 문구를 넣어 줘.`
+          }
+        ],
+
+        // STEP 4: 대시보드 디자인 스타일 10개 탭
+        step4: [
+          {
+            id: 'style-1',
+            label: '벤토',
+            fullTitle: '벤토 그리드 (Bento Grid)',
+            recommend: 'IT · 데이터 · 경영',
+            swatches: ['#F5F7FA', '#FFFFFF', '#2563EB', '#0F172A'],
+            prompt: `디자인은 ‘벤토 그리드(Bento Grid)’로 구성해 줘. 연한 그레이 배경(#F5F7FA), 순백 카드(#FFFFFF, radius 20px, 얇은 테두리 #E5E8EB·은은한 그림자), 포인트는 코발트 블루(#2563EB)·슬레이트 네이비(#0F172A). 상단 지표 4개는 큰 숫자 중심, 필터는 알약형(pill) 버튼, 진행률 바는 블루 그라데이션으로 표현해 줘.`
+          },
+          {
+            id: 'style-2',
+            label: '다크글래스',
+            fullTitle: '다크 모드 글래스모피즘',
+            recommend: 'AI · 반도체 · 우주 · 공학',
+            swatches: ['#0B1020', '#1E293B', '#22D3EE', '#818CF8'],
+            prompt: `디자인은 ‘다크 모드 글래스모피즘’으로 구성해 줘. 딥 네이비 배경(#0B1020)에 은은한 시안·바이올렛 빛 번짐, 반투명 다크 글래스(블러) 카드와 얇은 밝은 테두리. 강조색은 네온 시안(#22D3EE)·일렉트릭 인디고(#818CF8), 본문은 고대비 화이트(#F8FAFC). 활성 필터·진행률 바는 발광(glow), CSV 버튼은 라인형으로 마무리해 줘.`
+          },
+          {
+            id: 'style-3',
+            label: '네오브루탈',
+            fullTitle: '네오브루탈리즘 (Neubrutalism)',
+            recommend: '미디어 · 광고 · 디자인 · 창업',
+            swatches: ['#FFFDF5', '#FFE066', '#FF6B6B', '#111827'],
+            prompt: `디자인은 ‘네오브루탈리즘(Neubrutalism)’으로 구성해 줘. 따뜻한 아이보리 배경(#FFFDF5), 모든 카드·버튼에 굵은 블랙 테두리(2.5~3px #111827)와 단단한 오프셋 그림자(4px 4px 0 #111827). 과목 배지는 비비드 옐로우(#FFE066)·코랄 핑크(#FF6B6B)·일렉트릭 민트(#4ECDC4)로 구분하고 클릭 시 눌리는 인터랙션을 넣어 줘.`
+          },
+          {
+            id: 'style-4',
+            label: '스위스',
+            fullTitle: '스위스 미니멀 (Swiss Editorial)',
+            recommend: '의생명 · 법정 · 자연과학',
+            swatches: ['#FFFFFF', '#D1D5DB', '#DC2626', '#111827'],
+            prompt: `디자인은 ‘스위스 미니멀(Swiss Editorial Grid)’로 구성해 줘. 그림자·그라데이션 없이 순백 배경(#FFFFFF), 1px 직선 구분선(#D1D5DB), 각진 모서리(radius 4px). 딥 블랙(#111827)·쿨 그레이(#6B7280)에 시그널 레드(#DC2626)만 핵심 지표·활성 필터에 제한 사용해 공식 보고서처럼 정돈해 줘.`
+          },
+          {
+            id: 'style-5',
+            label: '에디토리얼',
+            fullTitle: '에디토리얼 (Editorial Magazine)',
+            recommend: '인문 · 문학 · 심리 · 교육',
+            swatches: ['#F9F6F0', '#E6DEC8', '#7C2D12', '#A16207'],
+            prompt: `디자인은 교양 매거진 느낌의 ‘에디토리얼(Editorial)’로 구성해 줘. 크림 페이퍼 배경(#F9F6F0), 웜 화이트 카드(#FFFFFF)·세피아 테두리(#E6DEC8), 메인은 딥 버건디(#7C2D12)·차콜(#1F2937), 포인트는 올리브 골드(#A16207). 제목·숫자는 명조/세리프 계열, 본문·표는 고딕체로 대비시켜 줘.`
+          },
+          {
+            id: 'style-6',
+            label: '블루프린트',
+            fullTitle: '블루프린트 CAD (Blueprint)',
+            recommend: '건축 · 기계 · 로봇 · 토목',
+            swatches: ['#0F2942', '#60A5FA', '#FACC15', '#FFFFFF'],
+            prompt: `디자인은 설계도면 감성의 ‘블루프린트(Blueprint CAD)’로 구성해 줘. 딥 코발트 블루 배경(#0F2942) 위 옅은 흰색 모눈 격자, 직각 모서리 카드와 파선/실선 테두리(#60A5FA). 포인트는 화이트(#FFFFFF)·마커 옐로우(#FACC15), 학점·날짜는 고정폭(monospace), 진행률 바는 도면 눈금자 형태로 표현해 줘.`
+          },
+          {
+            id: 'style-7',
+            label: '파스텔',
+            fullTitle: '소프트 파스텔 스터디 플래너',
+            recommend: '보건 · 간호 · 상담 · 전 계열',
+            swatches: ['#FBF9F6', '#DDD6FE', '#CCFBF1', '#FEF3C7'],
+            prompt: `디자인은 ‘소프트 파스텔 스터디 플래너’로 구성해 줘. 밀크 화이트 배경(#FBF9F6), 둥근 카드(radius 16px)·웜 그림자, 파스텔 3색(라벤더 #DDD6FE·스카이 민트 #CCFBF1·피치 옐로우 #FEF3C7)으로 배지·카테고리 구분. 본문은 딥 차콜(#334155)로 선명하게, 체크 완료 시 취소선·체크 애니메이션을 넣어 줘.`
+          },
+          {
+            id: 'style-8',
+            label: '에코',
+            fullTitle: '보태니컬 에코 (Eco Botanical)',
+            recommend: '환경 · 생명 · 지리 · ESG',
+            swatches: ['#F4F1EA', '#1B4332', '#52796F', '#C87D55'],
+            prompt: `디자인은 차분한 ‘보태니컬 에코(Eco Botanical)’로 구성해 줘. 샌드 베이지 배경(#F4F1EA), 오프화이트 카드(#FFFEFA)·곡선 테두리(#DCE3D8), 딥 포레스트 그린(#1B4332)·세이지 그린(#52796F)·테라코타 포인트(#C87D55) 조합. 진행률 바는 짙은 잎사귀 톤으로 채우고 여백을 편안하게 정돈해 줘.`
+          },
+          {
+            id: 'style-9',
+            label: '터미널',
+            fullTitle: '레트로 터미널 & 모던 픽셀',
+            recommend: '정보보안 · 게임 · 컴퓨터공학',
+            swatches: ['#0D1117', '#161B22', '#3FB950', '#D29922'],
+            prompt: `디자인은 ‘레트로 터미널 & 모던 픽셀’로 구성해 줘. 매트 블랙 배경(#0D1117), 짙은 슬레이트 카드(#161B22)·1px 테두리(#238636, #30363D), 제목·숫자·필터에 고정폭 폰트와 ‘> ’ 프롬프트 기호 적용. 강조색은 터미널 그린(#3FB950)·앰버(#D29922), 긴 설명 문장은 깔끔한 한국어 고딕체로 출력해 줘.`
+          },
+          {
+            id: 'style-10',
+            label: '하이콘',
+            fullTitle: '하이콘트라스트 보드',
+            recommend: '경제 · 금융 · 체육 · 발표형',
+            swatches: ['#141414', '#F3F4F6', '#A3E635', '#FB923C'],
+            prompt: `디자인은 멀리서도 또렷한 ‘하이콘트라스트 보드’로 구성해 줘. 딥 차콜 블랙(#141414)과 라이트 그레이(#F3F4F6) 구역을 대비 있게 나누고, 상단 지표 카드 4개는 굵은 숫자와 애시드 라임(#A3E635)·일렉트릭 오렌지(#FB923C) 강조. 필터는 뚜렷한 직사각형 탭, 진행률 바는 두꺼운 막대 게이지로 구성해 줘.`
+          }
+        ]
+      };
+
+      /* -----------------------------------------------------------
+       * 2. 앱 상태 관리 및 로컬 저장소(localStorage) 연동
+       * ----------------------------------------------------------- */
+      const STORAGE_KEY = 'bokjeong_gemini_notebook_guide_v1';
+
+      const defaultState = {
+        career: '',
+        univ: '',
+        mergeDesign: true,
+        checks: {},
+        activeTabs: {
+          practice1: 0,
+          practice3: 0,
+          practice5: 0,
+          step3: 0,
+          step4: 0
+        }
+      };
+
+      let state = {
+        career: defaultState.career,
+        univ: defaultState.univ,
+        mergeDesign: defaultState.mergeDesign,
+        checks: {},
+        activeTabs: { ...defaultState.activeTabs }
+      };
+
+      // 탭 인덱스가 유효 범위를 벗어나지 않도록 보정
+      function clampTabIndex(value, maxLength) {
+        const parsed = Number(value);
+        return Number.isInteger(parsed) && parsed >= 0 && parsed < maxLength ? parsed : 0;
+      }
+
+      // localStorage에서 저장된 진행 상태 복원
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (!saved || typeof saved !== 'object') return;
+
+          const savedTabs = saved.activeTabs && typeof saved.activeTabs === 'object' ? saved.activeTabs : {};
+          state = {
+            career: typeof saved.career === 'string' ? saved.career : '',
+            univ: typeof saved.univ === 'string' ? saved.univ : '',
+            mergeDesign: typeof saved.mergeDesign === 'boolean' ? saved.mergeDesign : true,
+            checks: saved.checks && typeof saved.checks === 'object' ? saved.checks : {},
+            activeTabs: {
+              practice1: clampTabIndex(savedTabs.practice1, DATA.practice1.length),
+              practice3: clampTabIndex(savedTabs.practice3, DATA.practice3.length),
+              practice5: clampTabIndex(savedTabs.practice5, DATA.practice5.length),
+              step3: clampTabIndex(savedTabs.step3, DATA.step3.length),
+              step4: clampTabIndex(savedTabs.step4, DATA.step4.length)
+            }
+          };
+        } catch (err) {
+          // 보안 샌드박스/iFrame 등으로 저장소 접근이 막힌 경우에도 정상 실행되도록 기본값 유지
+          console.warn('저장된 상태를 불러오지 못해 기본값으로 시작합니다:', err);
+        }
+      }
+
+      // 현재 앱 상태를 localStorage에 저장
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('상태 저장에 실패했습니다:', err);
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 3. 공통 유틸리티 (HTML 이스케이프, 토스트 알림, 클립보드 복사)
+       * ----------------------------------------------------------- */
+      // 사용자 입력 문자열의 특수문자를 안전하게 이스케이프
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+
+      // 하단 알약형 토스트 메시지 표시
+      function showToast(message) {
+        const toastEl = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        if (!toastEl || !msgEl) return;
+
+        msgEl.textContent = message || '완료되었습니다.';
+        toastEl.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        }, 2200);
+      }
+
+      // iFrame 제한 환경에서도 안정적으로 동작하도록 execCommand 기반 복사 처리
+      function copyText(text, successMessage) {
+        const value = String(text ?? '');
+        if (!value) {
+          showToast('복사할 내용이 없습니다.');
+          return;
+        }
+
+        let textarea = null;
+        try {
+          textarea = document.createElement('textarea');
+          textarea.value = value;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '0';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, value.length);
+
+          const ok = document.execCommand('copy');
+          if (ok) {
+            showToast(successMessage || '프롬프트가 복사되었습니다!');
+          } else {
+            showToast('자동 복사에 실패했습니다. 직접 드래그해 복사해 주세요.');
+          }
+        } catch (err) {
+          console.error('클립보드 복사 오류:', err);
+          showToast('복사 중 오류가 발생했습니다. 직접 드래그해 복사해 주세요.');
+        } finally {
+          if (textarea && textarea.parentNode) {
+            textarea.parentNode.removeChild(textarea);
+          }
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 4. 단일 동적 프롬프트 렌더링 (실습 4, STEP 1, STEP 6)
+       * ----------------------------------------------------------- */
+      function renderSingleDynamicPrompts() {
+        const career = state.career.trim();
+        const univ = state.univ.trim();
+
+        const p4El = document.getElementById('prompt-p4');
+        if (p4El) {
+          const careerLabel = career || '[예: AI 반도체 공학 / 경영·데이터 분석 / 생명과학 연구]';
+          p4El.textContent = `나의 희망 진로는 ${careerLabel}이야.
+복정고 2026 입학생 편제표와 웹 권장과목 자료를 바탕으로 2·3학년 과목 선택 전략을 3가지 관점 비교표로 정리해 줘.
+① 전공 적합성 최대화(핵심 일반·진로선택 중심)
+② 내신 등급 부담 완화(*표기 사회·과학 융합선택 활용)
+③ 학교 밖 확장(공동교육과정·경기공유학교·SLAT 특강 연계)
+각 관점의 충돌 지점과 현실적인 최종 절충안을 출처 각주와 함께 제안해 줘.`;
+        }
+
+        const s1El = document.getElementById('prompt-s1');
+        if (s1El) {
+          const careerLabel = career || '[희망 진로]';
+          s1El.textContent = `짙은 네이비와 옐로우 포인트 컬러로 복정고 1학년 ${careerLabel} 학생의 ‘2·3학년 핵심 선택과목 3선(학점 포함)’과 ‘1학년 필수 비교과 3대 실천 계획(SLAT 화요 특강·성남미래교육·교육과정 자율주간)’을 한 장에 요약해 줘.`;
+        }
+
+        const s6El = document.getElementById('prompt-s6');
+        if (s6El) {
+          const univLabel = univ || '[예: 서울대/연세대/성균관대]';
+          s6El.textContent = `내 복정고 노트북의 2·3학년 선택과목 설계안을 바탕으로, 목표 대학(${univLabel})의 2028학년도 권장과목·입학처 가이드북을 실시간 웹 검색으로 대조하고, 2029학년도 시행계획(2027.4 발표 예정) 발표 여부까지 확인해 보완 과목과 추천 독서 2권을 제안해 줘.`;
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 5. 탭 버튼 공통 생성기 (Apple Pill 세그먼트 스타일)
+       * ----------------------------------------------------------- */
+      function renderTabButtons(containerId, items, activeIdx, accentClass, onSelect) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+
+        items.forEach((item, idx) => {
+          const isActive = idx === activeIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.className = isActive
+            ? `px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition shadow-sm ${accentClass}`
+            : 'px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED] transition';
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => onSelect(idx));
+          container.appendChild(btn);
+        });
+      }
+
+      /* -----------------------------------------------------------
+       * 6. 각 탭 섹션 렌더링 함수 (Apple 스토어 UI)
+       * ----------------------------------------------------------- */
+      function renderPractice1() {
+        const activeIdx = state.activeTabs.practice1;
+        renderTabButtons('tabs-practice1', DATA.practice1, activeIdx, 'bg-[#1D1D1F] text-white', (idx) => {
+          state.activeTabs.practice1 = idx;
+          saveState();
+          renderPractice1();
+        });
+
+        const item = DATA.practice1[activeIdx];
+        const promptText = item.prompt(state.career.trim());
+        const panel = document.getElementById('panel-practice1');
+        if (!panel) return;
+
+        panel.innerHTML = `
+          <div class="mb-3.5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-medium">${escapeHtml(item.meta)}</span>
+          </div>
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
+              <span class="text-xs font-medium text-[#A1A1A6]">${escapeHtml(item.label)} 만화 프롬프트</span>
+              <button type="button" id="copy-p1-btn" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">복사하기</button>
+            </div>
+            <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">${escapeHtml(promptText)}</pre>
+          </div>
+        `;
+        const copyBtn = document.getElementById('copy-p1-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            copyText(promptText, `[${item.label}] 만화 프롬프트가 복사되었습니다.`);
+          });
+        }
+      }
+
+      function renderPractice3() {
+        const activeIdx = state.activeTabs.practice3;
+        renderTabButtons('tabs-practice3', DATA.practice3, activeIdx, 'bg-[#1D1D1F] text-white', (idx) => {
+          state.activeTabs.practice3 = idx;
+          saveState();
+          renderPractice3();
+        });
+
+        const item = DATA.practice3[activeIdx];
+        const panel = document.getElementById('panel-practice3');
+        if (!panel) return;
+
+        // 검색어 표 탭 렌더링
+        if (item.type === 'search-table') {
+          const rowsHtml = item.rows.map((row, idx) => `
+            <tr class="border-t border-black/[0.06] hover:bg-white/70 transition">
+              <td class="px-4 py-3.5 font-semibold text-[#1D1D1F] whitespace-nowrap align-middle text-xs sm:text-sm">${escapeHtml(row.field)}</td>
+              <td class="px-4 py-3.5 text-[#6E6E73] align-middle text-xs sm:text-sm break-words">${escapeHtml(row.query)}</td>
+              <td class="px-4 py-3.5 text-right whitespace-nowrap align-middle">
+                <button type="button" data-search-idx="${idx}"
+                        class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium transition">
+                  검색어 복사
+                </button>
+              </td>
+            </tr>
+          `).join('');
+
+          panel.innerHTML = `
+            <div class="mb-3.5">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-medium">${escapeHtml(item.meta)}</span>
+            </div>
+            <div class="rounded-[18px] bg-[#F5F5F7] border border-black/[0.05] overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">
+                      <th class="px-4 py-3">희망 계열</th>
+                      <th class="px-4 py-3">추천 검색어 (Fast Research)</th>
+                      <th class="px-4 py-3 text-right">복사</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+
+          panel.querySelectorAll('button[data-search-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const row = item.rows[Number(btn.dataset.searchIdx)];
+              if (row) {
+                copyText(row.query, `[${row.field}] 검색어가 복사되었습니다.`);
+              }
+            });
+          });
+          return;
+        }
+
+        // 일반 프롬프트 탭 렌더링
+        const promptText = item.prompt(state.career.trim());
+        panel.innerHTML = `
+          <div class="mb-3.5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-medium">${escapeHtml(item.meta)}</span>
+          </div>
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
+              <span class="text-xs font-medium text-[#A1A1A6]">${escapeHtml(item.label)} 프롬프트</span>
+              <button type="button" id="copy-p3-btn" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">복사하기</button>
+            </div>
+            <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">${escapeHtml(promptText)}</pre>
+          </div>
+        `;
+        const copyBtn = document.getElementById('copy-p3-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            copyText(promptText, `[${item.label}] 프롬프트가 복사되었습니다.`);
+          });
+        }
+      }
+
+      function renderPractice5() {
+        const activeIdx = state.activeTabs.practice5;
+        renderTabButtons('tabs-practice5', DATA.practice5, activeIdx, 'bg-[#1D1D1F] text-white', (idx) => {
+          state.activeTabs.practice5 = idx;
+          saveState();
+          renderPractice5();
+        });
+
+        const item = DATA.practice5[activeIdx];
+        const promptText = item.prompt(state.career.trim());
+        const panel = document.getElementById('panel-practice5');
+        panel.innerHTML = `
+          <div class="mb-3.5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-medium">${escapeHtml(item.meta)}</span>
+          </div>
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
+              <span class="text-xs font-medium text-[#A1A1A6]">${escapeHtml(item.label)} 프롬프트</span>
+              <button type="button" id="copy-p5-btn" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">복사하기</button>
+            </div>
+            <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">${escapeHtml(promptText)}</pre>
+          </div>
+        `;
+        document.getElementById('copy-p5-btn').addEventListener('click', () => {
+          copyText(promptText, `[${item.label}] 프롬프트가 복사되었습니다.`);
+        });
+      }
+
+      function renderStep3() {
+        const activeIdx = state.activeTabs.step3;
+        renderTabButtons('tabs-step3', DATA.step3, activeIdx, 'bg-[#1D1D1F] text-white', (idx) => {
+          state.activeTabs.step3 = idx;
+          saveState();
+          renderStep3();
+        });
+
+        const track = DATA.step3[activeIdx];
+        const selectedStyle = DATA.step4[state.activeTabs.step4];
+
+        // 디자인 합치기 배지 갱신
+        const badge = document.getElementById('merged-design-badge');
+        if (badge) {
+          badge.textContent = state.mergeDesign ? selectedStyle.fullTitle : '계열 기본 디자인';
+          badge.className = state.mergeDesign
+            ? 'ml-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0071E3] text-white text-xs font-medium'
+            : 'ml-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#86868B] text-white text-xs font-medium';
+        }
+
+        const designLine = state.mergeDesign ? selectedStyle.prompt : track.defaultDesign;
+        const fullPrompt = `${track.body}\n${designLine} ${track.footer}`;
+
+        const panel = document.getElementById('panel-step3');
+        panel.innerHTML = `
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-white/10">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-semibold text-white">${escapeHtml(track.label)}</span>
+                ${state.mergeDesign
+                  ? `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#0071E3]/25 text-[#2997FF]">+ ${escapeHtml(selectedStyle.label)} 디자인 반영</span>`
+                  : '<span class="text-[11px] font-medium text-[#86868B]">기본 디자인</span>'}
+              </div>
+              <button type="button" id="copy-s3-btn" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-semibold text-xs sm:text-sm transition">
+                완성 프롬프트 복사
+              </button>
+            </div>
+            <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">${escapeHtml(fullPrompt)}</pre>
+          </div>
+        `;
+        document.getElementById('copy-s3-btn').addEventListener('click', () => {
+          const msg = state.mergeDesign
+            ? `[${track.label} + ${selectedStyle.label}] 합본 프롬프트가 복사되었습니다.`
+            : `[${track.label}] 기본 대시보드 프롬프트가 복사되었습니다.`;
+          copyText(fullPrompt, msg);
+        });
+      }
+
+      function renderStep4() {
+        const activeIdx = state.activeTabs.step4;
+        renderTabButtons('tabs-step4', DATA.step4, activeIdx, 'bg-[#1D1D1F] text-white', (idx) => {
+          state.activeTabs.step4 = idx;
+          saveState();
+          renderStep4();
+          renderStep3(); // STEP 3 합본 프롬프트 즉시 동기화
+        });
+
+        const style = DATA.step4[activeIdx];
+        const swatchesHtml = style.swatches.map((hex) => `
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-black/[0.06] shadow-[0_1px_4px_rgba(0,0,0,0.03)] text-xs font-mono text-[#1D1D1F]">
+            <span class="w-4 h-4 rounded-full shadow-inner ring-1 ring-black/15 shrink-0" style="background-color: ${hex};"></span>
+            <span>${hex}</span>
+          </div>
+        `).join('');
+
+        const panel = document.getElementById('panel-step4');
+        panel.innerHTML = `
+          <div class="p-5 rounded-2xl bg-[#F5F5F7] mb-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-base sm:text-lg font-bold tracking-tight text-[#1D1D1F]">${escapeHtml(style.fullTitle)}</h4>
+                <p class="text-xs text-[#6E6E73] mt-0.5">추천 계열 · <strong class="text-[#1D1D1F]">${escapeHtml(style.recommend)}</strong></p>
+              </div>
+              <a href="#step3-workbench" class="px-4 py-1.5 rounded-full bg-white hover:bg-[#E8E8ED] text-[#0066CC] border border-[#D2D2D7] text-xs font-medium transition">
+                STEP 3에서 합본 복사 ↑
+              </a>
+            </div>
+            <div class="flex flex-wrap gap-2">${swatchesHtml}</div>
+          </div>
+
+          <div class="rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">
+              <span class="text-xs font-medium text-[#A1A1A6]">디자인 문장 단독 복사</span>
+              <button type="button" id="copy-s4-btn" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">디자인 복사</button>
+            </div>
+            <pre class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#F5F5F7]">${escapeHtml(style.prompt)}</pre>
+          </div>
+        `;
+        document.getElementById('copy-s4-btn').addEventListener('click', () => {
+          copyText(style.prompt, `[${style.fullTitle}] 디자인 프롬프트가 복사되었습니다.`);
+        });
+      }
+
+      /* -----------------------------------------------------------
+       * 7. 체크리스트 상태 및 진행률 바 업데이트
+       * ----------------------------------------------------------- */
+      function updateChecklistProgress() {
+        const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-check-id]'));
+        const total = checkboxes.length;
+        const done = checkboxes.filter((cb) => cb.checked).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const bar = document.getElementById('progress-bar');
+        const label = document.getElementById('progress-label');
+        if (bar) bar.style.width = `${pct}%`;
+        if (label) label.textContent = `${done} / ${total} 완료 (${pct}%)`;
+      }
+
+      function initChecklists() {
+        const checkboxes = document.querySelectorAll('input[type="checkbox"][data-check-id]');
+        checkboxes.forEach((cb) => {
+          const id = cb.dataset.checkId;
+          cb.checked = Boolean(state.checks[id]);
+          cb.addEventListener('change', () => {
+            state.checks[id] = cb.checked;
+            saveState();
+            updateChecklistProgress();
+          });
+        });
+        updateChecklistProgress();
+
+        const resetBtn = document.getElementById('btn-reset-checks');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.checks = {};
+            checkboxes.forEach((cb) => { cb.checked = false; });
+            saveState();
+            updateChecklistProgress();
+            showToast('모든 체크리스트가 초기화되었습니다.');
+          });
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 8. 정적 복사 버튼 & 진로 입력 바 초기화
+       * ----------------------------------------------------------- */
+      function initControls() {
+        // 정적 복사 버튼 연결
+        document.querySelectorAll('.copy-btn[data-copy-target]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.dataset.copyTarget);
+            if (target) {
+              copyText(target.textContent.trim());
+            }
+          });
+        });
+
+        // 진로/대학 입력 바
+        const inputCareer = document.getElementById('input-career');
+        const inputUniv = document.getElementById('input-univ');
+        const btnClear = document.getElementById('btn-clear-profile');
+
+        if (inputCareer) {
+          inputCareer.value = state.career;
+          inputCareer.addEventListener('input', () => {
+            state.career = inputCareer.value;
+            saveState();
+            renderSingleDynamicPrompts();
+            renderPractice1();
+            renderPractice5();
+          });
+        }
+
+        if (inputUniv) {
+          inputUniv.value = state.univ;
+          inputUniv.addEventListener('input', () => {
+            state.univ = inputUniv.value;
+            saveState();
+            renderSingleDynamicPrompts();
+          });
+        }
+
+        if (btnClear) {
+          btnClear.addEventListener('click', () => {
+            state.career = '';
+            state.univ = '';
+            if (inputCareer) inputCareer.value = '';
+            if (inputUniv) inputUniv.value = '';
+            saveState();
+            renderSingleDynamicPrompts();
+            renderPractice1();
+            renderPractice5();
+            showToast('입력한 진로·목표 대학이 초기화되었습니다.');
+          });
+        }
+
+      // Google Drive 일반 공유 주소 또는 로컬/GitHub 상대 경로를 안전한 다운로드 주소로 변환
+      function resolveDownloadUrl(rawUrl) {
+        const trimmed = (rawUrl || '').trim();
+        if (!trimmed) return null;
+        const match = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (match && match[1]) {
+          return {
+            url: `https://drive.google.com/uc?export=download&id=${match[1]}`,
+            isExternal: true
+          };
+        }
+        const isExternal = /^https?:\/\//i.test(trimmed);
+        if (isExternal) {
+          return { url: trimmed, isExternal: true };
+        }
+        // 선행 슬래시('/pdfs/...')는 GitHub 프로젝트 저장소 경로를 깨뜨리므로 './pdfs/...'로 정규화
+        const normalized = trimmed.startsWith('./')
+          ? trimmed
+          : `./${trimmed.replace(/^\/+/, '')}`;
+        let safeUrl = normalized;
+        try {
+          safeUrl = encodeURI(decodeURI(normalized));
+        } catch (err) {
+          console.warn('상대 경로 인코딩 보정 중 경고:', err);
+        }
+        return { url: safeUrl, isExternal: false };
+      }
+
+      // 학생 공유용 GitHub Pages 주소를 계산 (siteUrl 우선, 미입력 시 github.io 현재 주소 자동 감지)
+      function getShareUrl() {
+        const configured = (TEACHER_LINKS.siteUrl || '').trim();
+        if (configured) return configured;
+        if (window.location.protocol === 'https:' && window.location.hostname.endsWith('github.io')) {
+          return `${window.location.origin}${window.location.pathname}`;
+        }
+        return '';
+      }
+
+      // 체크박스를 자동으로 완료 처리하고 진행률 바 및 저장 상태 동기화
+      function autoCheckPrep(checkId) {
+        const cb = document.querySelector(`input[type="checkbox"][data-check-id="${checkId}"]`);
+        if (cb && !cb.checked) {
+          cb.checked = true;
+          cb.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+
+      function initPrepActions() {
+        const modal = document.getElementById('prep-guide-modal');
+        const statusEl = document.getElementById('prep-guide-status');
+        const copySiteUrlBtn = document.getElementById('btn-copy-site-url');
+        const openBtn = document.getElementById('btn-open-prep-guide');
+        const closeBtn = document.getElementById('btn-close-prep-guide');
+        const confirmBtn = document.getElementById('btn-confirm-prep-guide');
+        const copySnippetBtn = document.getElementById('btn-copy-teacher-snippet');
+
+        const openModal = (customText) => {
+          if (!modal) return;
+          if (statusEl && customText) statusEl.textContent = customText;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        };
+        const closeModal = () => {
+          if (!modal) return;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        };
+
+        // 학생 배포용 사이트 주소 복사 버튼
+        if (copySiteUrlBtn) {
+          copySiteUrlBtn.addEventListener('click', () => {
+            const shareUrl = getShareUrl();
+            if (!shareUrl) {
+              openModal('아직 GitHub Pages 주소가 활성화되지 않았습니다. GitHub에 index.html과 pdfs 폴더를 업로드하고 Pages를 켠 뒤 접속하거나, TEACHER_LINKS.siteUrl에 주소를 입력해 주세요.');
+              return;
+            }
+            copyText(shareUrl, '학생 공유용 사이트 주소가 복사되었습니다.');
+          });
+        }
+
+        if (openBtn) {
+          openBtn.addEventListener('click', () => {
+            openModal('PDF 1·2 다운로드 버튼은 GitHub 저장소의 ./pdfs/ 경로로 세팅되어 있습니다. 아래 폴더 구조대로 업로드하고 Pages를 활성화하면 즉시 작동합니다.');
+          });
+        }
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (confirmBtn) confirmBtn.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+          });
+        }
+
+        // 교사용 설정 예시 코드 복사 (iFrame 호환 execCommand 사용)
+        if (copySnippetBtn) {
+          copySnippetBtn.addEventListener('click', () => {
+            try {
+              const snippet = document.getElementById('teacher-snippet-code')?.textContent || '';
+              const ta = document.createElement('textarea');
+              ta.value = snippet;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              notifyUser('TEACHER_LINKS 설정 예시가 복사되었습니다.');
+            } catch (err) {
+              console.error('복사 실패:', err);
+              notifyUser('복사에 실패했습니다. 직접 드래그해 복사해 주세요.');
+            }
+          });
+        }
+
+        // 3분 준비 액션 버튼 연결
+        const labels = {
+          pdf1: { name: 'PDF 1 (학교교육과정)', checkId: 'prep-1', fallbackName: '2026_복정고_학교교육과정.pdf' },
+          pdf2: { name: 'PDF 2 (특색사업1)', checkId: 'prep-2', fallbackName: '2026_복정고_특색사업1.pdf' },
+          template: { name: '사본 노트북 링크' },
+          'drive-folder': { name: 'Google Drive 공유 폴더 링크' }
+        };
+
+        document.querySelectorAll('[data-prep-action]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            const action = el.dataset.prepAction;
+            if (action === 'notebook-open') {
+              autoCheckPrep('prep-3');
+              notifyUser('제미나이 노트북을 엽니다. 내려받은 PDF를 끌어다 놓으세요.');
+              return;
+            }
+
+            e.preventDefault();
+            try {
+              if (action === 'pdf1' || action === 'pdf2') {
+                const resolved = resolveDownloadUrl(TEACHER_LINKS[action]);
+                if (!resolved) {
+                  openModal(`${labels[action].name} 주소가 아직 연결되지 않았습니다. TEACHER_LINKS.${action}에 GitHub 상대 경로(./pdfs/파일명.pdf) 또는 Google Drive 링크를 넣어 주세요.`);
+                  return;
+                }
+                if (resolved.isExternal) {
+                  window.open(resolved.url, '_blank', 'noopener,noreferrer');
+                } else if (/^(about|blob|data):$/i.test(window.location.protocol)) {
+                  openModal(`현재 미리보기 화면에서는 로컬 파일(${resolved.url})을 내려받을 수 없습니다. GitHub 저장소에 index.html과 pdfs 폴더를 함께 업로드하면 정상 다운로드됩니다.`);
+                  return;
+                } else {
+                  const a = document.createElement('a');
+                  a.href = resolved.url;
+                  a.setAttribute('download', labels[action].fallbackName);
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                }
+                autoCheckPrep(labels[action].checkId);
+                notifyUser(`${labels[action].name} 다운로드를 시작합니다.`);
+                return;
+              }
+
+              const key = action === 'template' ? 'templateNotebook' : 'driveFolder';
+              const targetUrl = (TEACHER_LINKS[key] || '').trim();
+              if (!targetUrl) {
+                openModal(`${labels[action].name}가 아직 연결되지 않았습니다. TEACHER_LINKS.${key}에 주소를 넣어 주세요.`);
+                return;
+              }
+              window.open(targetUrl, '_blank', 'noopener,noreferrer');
+              if (action === 'template') {
+                autoCheckPrep('prep-1');
+                autoCheckPrep('prep-2');
+                autoCheckPrep('prep-3');
+                notifyUser('노트북이 열리면 우측 상단 ⋮ → 사본 만들기를 눌러 주세요.');
+              }
+            } catch (err) {
+              console.error('파일 액션 오류:', err);
+              notifyUser('링크를 여는 중 문제가 발생했습니다. 주소를 다시 확인해 주세요.');
+            }
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------
+       * 9. 앱 실행 (DOMContentLoaded)
+       * ----------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        initControls();
+        initChecklists();
+        initPrepActions();
+        renderSingleDynamicPrompts();
+        renderPractice1();
+        renderPractice3();
+        renderPractice5();
+        renderStep4();
+        renderStep3();
+      });
+    })();
+  </script>
+</body>
+</html>
