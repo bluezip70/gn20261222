@@ -83,7 +83,7 @@
             2026 복정고등학교 1학년 체험형 AI 심화 탐구 · 에듀브릿지 사회적협동조합
           </p>
           <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.18] text-[#1D1D1F]">
-            탐구 스튜디오.<span class="text-[#6E6E73]"> 복정고 3년 로드맵을 완성하는 가장 좋은 방법.</span>
+            탐구 스튜디오.<span class="text-[#6E6E73]"> 복정고 3년 로드맵 완성하는 가장 좋은 방법.</span>
           </h1>
         </div>
 
@@ -158,7 +158,7 @@
       <div class="mt-5 bg-white rounded-[22px] p-4 sm:p-5 shadow-[0_2px_18px_rgba(0,0,0,0.04)] border border-black/[0.04]">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <p class="text-xs font-semibold text-[#1D1D1F]">
-            내 진로 맞춤 설정 <span class="font-normal text-[#6E6E73] ml-1">입력하면 모든 프롬프트의 [희망 진로]·[목표 대학]이 자동으로 채워집니다.</span>
+            내 진로 맞춤 설정 <span class="font-normal text-[#6E6E73] ml-1">입력하면 모든 프롬프트의 [희망 진로]·[목표 대학]·만능 검색 공식이 자동으로 채워집니다.</span>
           </p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
@@ -361,15 +361,15 @@
         </div>
       </article>
 
-      <!-- 실습 3: 웹 자료 보강 & 자동 소스 관리 (3개 탭) -->
+      <!-- 실습 3: 웹 자료 보강 & 자동 소스 관리 (3개 탭 · 14개 계열 세분화 적용) -->
       <article class="bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] p-6 sm:p-8">
         <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] mb-1">PRACTICE 03 · SOURCE CURATION</p>
             <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F]">웹 자료 보강 &amp; 자동 소스 관리</h3>
-            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">대학 권장과목 웹 자료 수집부터 누락 보강 · 깡통 소스 자동 정제까지</p>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">14개 세분화 계열 검색어로 대학 권장과목을 수집하고, 누락 보강 · 깡통 소스 정제까지 한 번에</p>
           </div>
-          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F]">3단계 탭</span>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F]">14개 계열 · 3단계 탭</span>
         </div>
         <div id="tabs-practice3" class="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="실습 3 소스 관리 탭"></div>
         <div id="panel-practice3"></div>
@@ -823,18 +823,119 @@
           }
         ],
 
-        // 실습 3: 웹 자료 보강 & 자동 소스 관리 3개 탭
+        // 실습 3: 웹 자료 보강 & 자동 소스 관리 3개 탭 (14개 계열 세분화 + 특화 진로 만능 공식 반영)
         practice3: [
           {
             id: 'src-1',
-            label: '계열별 검색어',
+            label: '계열별 검색어 (14개)',
             type: 'search-table',
             meta: '경로: 왼쪽 출처 패널 → 웹에서 출처 검색 → Fast Research',
+            groups: [
+              { id: 'all', label: '전체' },
+              { id: 'stem', label: '자연·공학·의약' },
+              { id: 'hum', label: '인문·사회·예체능' }
+            ],
             rows: [
-              { field: '이공·AI/반도체', query: '2028학년도 대교협 대학별 권장과목 공학 컴퓨터 반도체학과 2022 개정' },
-              { field: '인문·상경·법정', query: '2028학년도 대교협 대학별 권장과목 경영 경제 법정 사회과학 계열 2022 개정' },
-              { field: '의생명·보건', query: '2028학년도 대교협 대학별 권장과목 의학 생명과학 간호 보건 계열 2022 개정' },
-              { field: '예체능·미디어', query: '2028학년도 대학별 권장과목 미디어 콘텐츠 디자인 심리학과 추천 선택과목' }
+              // 자연·공학·의약 계열 (8개)
+              {
+                group: 'stem',
+                groupLabel: '자연·공학·의약',
+                field: '컴퓨터·AI·보안',
+                majors: '소프트웨어, 인공지능, 데이터사이언스, 정보보안',
+                query: '2028학년도 대교협 대학별 권장과목 컴퓨터공학 AI 데이터사이언스 정보보안 2022 개정'
+              },
+              {
+                group: 'stem',
+                groupLabel: '자연·공학·의약',
+                field: '반도체·전자·전기',
+                majors: '반도체, 전기전자, 디스플레이, 정보통신',
+                query: '2028학년도 대교협 대학별 권장과목 반도체 전기전자 디스플레이학과 2022 개정'
+              },
+              {
+                group: 'stem',
+                groupLabel: '자연·공학·의약',
+                field: '기계·로봇·모빌리티',
+                majors: '기계공학, 로봇, 자동차, 항공우주, 조선',
+                query: '2028학년도 대교협 대학별 권장과목 기계 로봇 항공우주 자동차공학과 2022 개정'
+              },
+              {
+                group: 'stem',
+                groupLabel: '자연·공학·의약',
+                field: '건축·도시·산업',
+                majors: '건축학, 토목, 도시계획, 산업공학',
+                query: '2028학년도 대교협 대학별 권장과목 건축 토목 도시공학 산업공학과 2022 개정'
+              },
+              {
+                group: 'stem',
+                groupLabel: '자연·공학·의약',
+                field: '화공·신소재·환경',
+                majors: '화학공학, 신소재, 배터리·에너지, 환경·ESG',
+                query: '2028학년도 대교협 대학별 권장과목 화학공학 신소재 에너지 환경공학과 2022 개정'
+              },
+              {
+                group: 'stem',
+                groupLabel: '자연·공학·의약',
+                field: '자연과학',
+                majors: '수학, 통계, 물리, 화학, 지구과학·천문',
+                query: '2028학년도 대교협 대학별 권장과목 수학과 통계 물리 화학 지구과학과 2022 개정'
+              },
+              {
+                group: 'stem',
+                groupLabel: '자연·공학·의약',
+                field: '의약학·수의',
+                majors: '의예, 치의예, 한의예, 약학, 수의예',
+                query: '2028학년도 대교협 대학별 권장과목 의예과 치대 한의대 약학과 수의예과 2022 개정'
+              },
+              {
+                group: 'stem',
+                groupLabel: '자연·공학·의약',
+                field: '생명·간호·보건',
+                majors: '생명과학, 바이오, 간호, 물리치료, 임상병리, 식품영양',
+                query: '2028학년도 대교협 대학별 권장과목 생명과학 바이오 간호 보건 식품영양학과 2022 개정'
+              },
+              // 인문·사회·예체능 계열 (6개)
+              {
+                group: 'hum',
+                groupLabel: '인문·사회·예체능',
+                field: '경영·경제·금융',
+                majors: '경영, 경제, 금융, 회계, 무역, 빅데이터경영',
+                query: '2028학년도 대교협 대학별 권장과목 경영 경제 금융 회계 무역학과 2022 개정'
+              },
+              {
+                group: 'hum',
+                groupLabel: '인문·사회·예체능',
+                field: '법학·행정·정치외교',
+                majors: '법학, 행정, 정치외교, 경찰, 사회학',
+                query: '2028학년도 대교협 대학별 권장과목 법학 행정 정치외교 사회학과 2022 개정'
+              },
+              {
+                group: 'hum',
+                groupLabel: '인문·사회·예체능',
+                field: '심리·교육·상담',
+                majors: '심리, 상담, 초·중등교육(사범대), 유아교육, 사회복지',
+                query: '2028학년도 대교협 대학별 권장과목 심리 상담 교육학과 사범대 2022 개정'
+              },
+              {
+                group: 'hum',
+                groupLabel: '인문·사회·예체능',
+                field: '인문·어문·사학',
+                majors: '국문, 영문, 제2외국어, 사학, 철학, 문헌정보',
+                query: '2028학년도 대교협 대학별 권장과목 어문 인문학 사학과 철학과 2022 개정'
+              },
+              {
+                group: 'hum',
+                groupLabel: '인문·사회·예체능',
+                field: '미디어·콘텐츠',
+                majors: '미디어, 신문방송, 광고홍보, 영화·영상, 게임기획',
+                query: '2028학년도 대학별 권장과목 미디어 커뮤니케이션 광고홍보 영상학과 추천 선택과목'
+              },
+              {
+                group: 'hum',
+                groupLabel: '인문·사회·예체능',
+                field: '예술·디자인·체육',
+                majors: '시각·산업디자인, 회화, 음악, 체육교육, 스포츠과학',
+                query: '2028학년도 대학별 권장과목 디자인 미술 음악 체육 스포츠과학 추천 선택과목'
+              }
             ]
           },
           {
@@ -1061,6 +1162,7 @@
         career: '',
         univ: '',
         mergeDesign: true,
+        searchGroup: 'all', // 실습 3 계열 필터 상태 ('all' | 'stem' | 'hum')
         checks: {},
         activeTabs: {
           practice1: 0,
@@ -1075,9 +1177,13 @@
         career: defaultState.career,
         univ: defaultState.univ,
         mergeDesign: defaultState.mergeDesign,
+        searchGroup: defaultState.searchGroup,
         checks: {},
         activeTabs: { ...defaultState.activeTabs }
       };
+
+      // 실습 3 인라인 학과 빠른 검색 키워드 (세션 내 유지)
+      let searchKeyword = '';
 
       // 탭 인덱스가 유효 범위를 벗어나지 않도록 보정
       function clampTabIndex(value, maxLength) {
@@ -1094,10 +1200,12 @@
           if (!saved || typeof saved !== 'object') return;
 
           const savedTabs = saved.activeTabs && typeof saved.activeTabs === 'object' ? saved.activeTabs : {};
+          const validGroups = ['all', 'stem', 'hum'];
           state = {
             career: typeof saved.career === 'string' ? saved.career : '',
             univ: typeof saved.univ === 'string' ? saved.univ : '',
             mergeDesign: typeof saved.mergeDesign === 'boolean' ? saved.mergeDesign : true,
+            searchGroup: validGroups.includes(saved.searchGroup) ? saved.searchGroup : 'all',
             checks: saved.checks && typeof saved.checks === 'object' ? saved.checks : {},
             activeTabs: {
               practice1: clampTabIndex(savedTabs.practice1, DATA.practice1.length),
@@ -1186,6 +1294,20 @@
           if (textarea && textarea.parentNode) {
             textarea.parentNode.removeChild(textarea);
           }
+        }
+      }
+
+      // 실습 3 특화 진로용 만능 공식 문자열 생성
+      function getCustomSearchFormula() {
+        const career = state.career.trim();
+        return `2028학년도 대학별 권장과목 ${career || '[희망 학과명]'} 2022 개정 추천 선택과목`;
+      }
+
+      // 상단 희망 진로 입력 시 실습 3 만능 공식 텍스트만 즉시 갱신 (입력 포커스 보존)
+      function updateSearchFormulaDisplay() {
+        const formulaEl = document.getElementById('custom-search-formula');
+        if (formulaEl) {
+          formulaEl.textContent = getCustomSearchFormula();
         }
       }
 
@@ -1279,6 +1401,82 @@
         }
       }
 
+      // 실습 3: 계열 그룹 + 검색어 조건에 맞는 행만 필터링해 리스트 DOM 갱신
+      function renderPractice3Rows(item) {
+        const listEl = document.getElementById('p3-search-list');
+        const countEl = document.getElementById('p3-search-count');
+        if (!listEl) return;
+
+        const keyword = searchKeyword.trim().toLowerCase();
+        const filtered = item.rows.filter((row) => {
+          const matchGroup = state.searchGroup === 'all' || row.group === state.searchGroup;
+          if (!matchGroup) return false;
+          if (!keyword) return true;
+          const haystack = `${row.groupLabel} ${row.field} ${row.majors} ${row.query}`.toLowerCase();
+          return haystack.includes(keyword);
+        });
+
+        if (countEl) {
+          countEl.textContent = `${filtered.length}개 계열 표시`;
+        }
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="px-5 py-8 text-center text-xs sm:text-sm text-[#6E6E73]">
+              <p class="font-semibold text-[#1D1D1F] mb-1">‘${escapeHtml(searchKeyword.trim())}’에 해당하는 계열이 표에 없습니다.</p>
+              <p>아래 <strong class="text-[#0071E3]">특화 진로용 만능 공식</strong>에 학과명을 넣어 바로 검색해 보세요!</p>
+            </div>
+          `;
+          return;
+        }
+
+        // 모바일 세로 카드 + 데스크톱 12컬럼 표 형식으로 가로 스크롤 없이 표시
+        listEl.innerHTML = filtered.map((row) => {
+          const originalIdx = item.rows.indexOf(row);
+          const badgeClass = row.group === 'stem'
+            ? 'bg-[#0071E3]/10 text-[#0066CC]'
+            : 'bg-[#FF9500]/15 text-[#B45309]';
+          return `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-4 py-4 md:px-5 md:py-3.5 border-t border-black/[0.06] hover:bg-white/80 transition items-center">
+              <!-- 희망 계열 & 포함 학과 -->
+              <div class="md:col-span-4 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeClass}">${escapeHtml(row.groupLabel)}</span>
+                  <span class="font-bold text-[#1D1D1F] text-sm">${escapeHtml(row.field)}</span>
+                </div>
+                <p class="text-[11px] sm:text-xs text-[#6E6E73] leading-snug">${escapeHtml(row.majors)}</p>
+              </div>
+
+              <!-- Fast Research 복붙 검색어 -->
+              <div class="md:col-span-6">
+                <div class="px-3 py-2 rounded-xl bg-white border border-black/[0.06] text-xs sm:text-[13px] text-[#1D1D1F] leading-relaxed break-words select-all">
+                  ${escapeHtml(row.query)}
+                </div>
+              </div>
+
+              <!-- 복사 버튼 (터치 친화적 크기) -->
+              <div class="md:col-span-2 flex md:justify-end">
+                <button type="button" data-search-idx="${originalIdx}"
+                        class="w-full md:w-auto inline-flex items-center justify-center gap-1 px-4 py-2 md:px-3.5 md:py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium transition">
+                  검색어 복사
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // 행별 검색어 복사 버튼 연결
+        listEl.querySelectorAll('button[data-search-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const row = item.rows[Number(btn.dataset.searchIdx)];
+            if (row) {
+              copyText(row.query, `[${row.field}] 검색어가 복사되었습니다.`);
+            }
+          });
+        });
+      }
+
+      // 실습 3 탭 전체 렌더링
       function renderPractice3() {
         const activeIdx = state.activeTabs.practice3;
         renderTabButtons('tabs-practice3', DATA.practice3, activeIdx, 'bg-[#1D1D1F] text-white', (idx) => {
@@ -1291,49 +1489,110 @@
         const panel = document.getElementById('panel-practice3');
         if (!panel) return;
 
-        // 검색어 표 탭 렌더링
+        // 세분화 14개 계열 검색어 탭 렌더링
         if (item.type === 'search-table') {
-          const rowsHtml = item.rows.map((row, idx) => `
-            <tr class="border-t border-black/[0.06] hover:bg-white/70 transition">
-              <td class="px-4 py-3.5 font-semibold text-[#1D1D1F] whitespace-nowrap align-middle text-xs sm:text-sm">${escapeHtml(row.field)}</td>
-              <td class="px-4 py-3.5 text-[#6E6E73] align-middle text-xs sm:text-sm break-words">${escapeHtml(row.query)}</td>
-              <td class="px-4 py-3.5 text-right whitespace-nowrap align-middle">
-                <button type="button" data-search-idx="${idx}"
-                        class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium transition">
-                  검색어 복사
-                </button>
-              </td>
-            </tr>
-          `).join('');
+          const groupButtonsHtml = item.groups.map((grp) => {
+            const count = grp.id === 'all'
+              ? item.rows.length
+              : item.rows.filter((r) => r.group === grp.id).length;
+            const isSelected = state.searchGroup === grp.id;
+            const cls = isSelected
+              ? 'bg-[#0071E3] text-white shadow-sm'
+              : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]';
+            return `
+              <button type="button" data-search-group="${escapeHtml(grp.id)}" aria-pressed="${String(isSelected)}"
+                      class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${cls}">
+                ${escapeHtml(grp.label)} <span class="opacity-80">${count}</span>
+              </button>
+            `;
+          }).join('');
 
           panel.innerHTML = `
-            <div class="mb-3.5">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
               <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-xs font-medium">${escapeHtml(item.meta)}</span>
+              <span id="p3-search-count" class="text-xs font-semibold text-[#0071E3]"></span>
             </div>
-            <div class="rounded-[18px] bg-[#F5F5F7] border border-black/[0.05] overflow-hidden">
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">
-                      <th class="px-4 py-3">희망 계열</th>
-                      <th class="px-4 py-3">추천 검색어 (Fast Research)</th>
-                      <th class="px-4 py-3 text-right">복사</th>
-                    </tr>
-                  </thead>
-                  <tbody>${rowsHtml}</tbody>
-                </table>
+
+            <!-- 계열 대분류 필터 + 학과 빠른 찾기 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div id="p3-group-filters" class="flex flex-wrap gap-1.5" role="group" aria-label="계열 대분류 필터">
+                ${groupButtonsHtml}
               </div>
+              <div class="relative sm:w-64">
+                <label for="p3-search-input" class="sr-only">학과 또는 계열 빠른 찾기</label>
+                <input id="p3-search-input" type="search" value="${escapeHtml(searchKeyword)}"
+                       placeholder="학과·계열 찾기 (예: 간호, 로봇, 심리)"
+                       class="w-full pl-9 pr-3 py-2 text-xs bg-[#F5F5F7] border border-[#D2D2D7] rounded-full text-[#1D1D1F] placeholder:text-[#86868B] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0071E3]/15 focus:border-[#0071E3] transition" />
+                <svg class="w-3.5 h-3.5 text-[#86868B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 반응형 14개 계열 검색어 리스트 -->
+            <div class="rounded-[20px] bg-[#F5F5F7] border border-black/[0.05] overflow-hidden">
+              <div class="hidden md:grid md:grid-cols-12 gap-4 px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">
+                <div class="md:col-span-4">희망 계열 · 포함 학과 예시</div>
+                <div class="md:col-span-6">Fast Research 복붙 검색어</div>
+                <div class="md:col-span-2 text-right">복사</div>
+              </div>
+              <div id="p3-search-list"></div>
+            </div>
+
+            <!-- 표에 없는 특화 진로용 만능 공식 카드 -->
+            <div class="mt-4 rounded-[18px] bg-[#1D1D1F] text-[#F5F5F7] p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-[#2997FF]/20 text-[#60A5FA] text-[10px] font-semibold">만능 공식</span>
+                  <span class="text-xs font-medium text-[#A1A1A6]">표에 없는 특화 진로용 (항공운항·조리·호텔·농생명·소방·패션 등)</span>
+                </div>
+                <button type="button" id="copy-custom-formula-btn"
+                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs transition">
+                  공식 복사
+                </button>
+              </div>
+              <p id="custom-search-formula" class="font-sans text-sm leading-relaxed text-white break-words select-all">${escapeHtml(getCustomSearchFormula())}</p>
+              <p class="text-[11px] text-[#A1A1A6] mt-2.5 leading-relaxed">
+                ※ 상단 ‘희망 진로’ 칸에 학과명을 입력하면 공식이 자동으로 채워집니다. 미디어·예체능 계열은 대학별 개별 안내 글이 잘 수집되도록 <strong class="text-white">추천 선택과목</strong> 키워드를 적용했습니다.
+              </p>
             </div>
           `;
 
-          panel.querySelectorAll('button[data-search-idx]').forEach((btn) => {
+          // 그룹 필터 버튼 클릭 연결
+          panel.querySelectorAll('button[data-search-group]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const row = item.rows[Number(btn.dataset.searchIdx)];
-              if (row) {
-                copyText(row.query, `[${row.field}] 검색어가 복사되었습니다.`);
-              }
+              state.searchGroup = btn.dataset.searchGroup || 'all';
+              saveState();
+              // 버튼 스타일만 즉시 갱신해 검색어 입력 상태와 부드럽게 유지
+              panel.querySelectorAll('button[data-search-group]').forEach((b) => {
+                const active = b.dataset.searchGroup === state.searchGroup;
+                b.setAttribute('aria-pressed', String(active));
+                b.className = active
+                  ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-[#0071E3] text-white shadow-sm'
+                  : 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]';
+              });
+              renderPractice3Rows(item);
             });
           });
+
+          // 학과 빠른 찾기 실시간 필터 연결
+          const searchInput = document.getElementById('p3-search-input');
+          if (searchInput) {
+            searchInput.addEventListener('input', () => {
+              searchKeyword = searchInput.value;
+              renderPractice3Rows(item);
+            });
+          }
+
+          // 만능 공식 복사 버튼 연결
+          const formulaBtn = document.getElementById('copy-custom-formula-btn');
+          if (formulaBtn) {
+            formulaBtn.addEventListener('click', () => {
+              copyText(getCustomSearchFormula(), '특화 진로용 만능 검색 공식이 복사되었습니다.');
+            });
+          }
+
+          renderPractice3Rows(item);
           return;
         }
 
@@ -1491,6 +1750,7 @@
             state.career = careerInput.value;
             saveState();
             renderSingleDynamicPrompts();
+            updateSearchFormulaDisplay();
             renderPractice1();
             renderPractice5();
           });
@@ -1513,6 +1773,7 @@
             if (univInput) univInput.value = '';
             saveState();
             renderSingleDynamicPrompts();
+            updateSearchFormulaDisplay();
             renderPractice1();
             renderPractice5();
             showToast('진로 및 목표 대학 설정이 초기화되었습니다.');
@@ -1829,7 +2090,7 @@
           }
         }
 
-        // 같은 도메인(GitHub Pages)의 PDF는 Blob으로 안전하게 내려받아 '사이트에서 사용할 수 없는 파일' 오류 방지
+        // 같은 도메인(GitHub Pages)의 PDF 다운로드 트리거
         function triggerLocalDownload(url, filename) {
           const tempLink = document.createElement('a');
           tempLink.href = url;
