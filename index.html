@@ -701,7 +701,7 @@
           </button>
         </div>
         <pre id="teacher-snippet-code" class="whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#E5E7EB]">const TEACHER_LINKS = {
-  siteUrl: '', // 비워 두면 github.io 접속 시 현재 주소 자동 사용
+  siteUrl: 'https://bluezip70.github.io/gn20261222/',
   pdf1: './pdfs/bokjeong-2026-curriculum.pdf',
   pdf2: './pdfs/bokjeong-2026-special1.pdf',
   templateNotebook: '', // (선택) 사본 허용 노트북 공유 URL
@@ -740,8 +740,7 @@
        * ----------------------------------------------------------- */
       const TEACHER_LINKS = {
         // GitHub Pages 배포 주소 (비워 두면 github.io에서 열 때 현재 주소를 자동 감지해 복사)
-        // 고정하려면 예: 'https://your-id.github.io/bokjeong-ai-guide/'
-        siteUrl: '',
+        siteUrl: 'https://bluezip70.github.io/gn20261222/',
         // GitHub 저장소 내 ./pdfs/ 폴더 상대 경로 (실제 PDF 파일명과 대소문자까지 일치시켜 업로드)
         pdf1: './pdfs/bokjeong-2026-curriculum.pdf',
         pdf2: './pdfs/bokjeong-2026-special1.pdf',
@@ -1568,6 +1567,23 @@
           });
         }
 
+        // STEP 4 디자인 자동 합치기 토글 연결
+        const mergeToggle = document.getElementById('toggle-merge-design');
+        if (mergeToggle) {
+          mergeToggle.checked = state.mergeDesign;
+          mergeToggle.addEventListener('change', () => {
+            state.mergeDesign = mergeToggle.checked;
+            saveState();
+            renderStep3();
+            showToast(
+              state.mergeDesign
+                ? 'STEP 4 디자인이 STEP 3 프롬프트에 자동 결합됩니다.'
+                : '계열 기본 디자인으로 전환되었습니다.'
+            );
+          });
+        }
+      }
+
       // Google Drive 일반 공유 주소 또는 로컬/GitHub 상대 경로를 안전한 다운로드 주소로 변환
       function resolveDownloadUrl(rawUrl) {
         const trimmed = (rawUrl || '').trim();
@@ -1667,21 +1683,8 @@
         // 교사용 설정 예시 코드 복사 (iFrame 호환 execCommand 사용)
         if (copySnippetBtn) {
           copySnippetBtn.addEventListener('click', () => {
-            try {
-              const snippet = document.getElementById('teacher-snippet-code')?.textContent || '';
-              const ta = document.createElement('textarea');
-              ta.value = snippet;
-              ta.style.position = 'fixed';
-              ta.style.opacity = '0';
-              document.body.appendChild(ta);
-              ta.select();
-              document.execCommand('copy');
-              document.body.removeChild(ta);
-              notifyUser('TEACHER_LINKS 설정 예시가 복사되었습니다.');
-            } catch (err) {
-              console.error('복사 실패:', err);
-              notifyUser('복사에 실패했습니다. 직접 드래그해 복사해 주세요.');
-            }
+            const snippet = document.getElementById('teacher-snippet-code')?.textContent || '';
+            copyText(snippet, 'TEACHER_LINKS 설정 예시가 복사되었습니다.');
           });
         }
 
@@ -1698,7 +1701,7 @@
             const action = el.dataset.prepAction;
             if (action === 'notebook-open') {
               autoCheckPrep('prep-3');
-              notifyUser('제미나이 노트북을 엽니다. 내려받은 PDF를 끌어다 놓으세요.');
+              showToast('제미나이 노트북을 엽니다. 내려받은 PDF를 끌어다 놓으세요.');
               return;
             }
 
@@ -1724,7 +1727,7 @@
                   document.body.removeChild(a);
                 }
                 autoCheckPrep(labels[action].checkId);
-                notifyUser(`${labels[action].name} 다운로드를 시작합니다.`);
+                showToast(`${labels[action].name} 다운로드를 시작합니다.`);
                 return;
               }
 
@@ -1739,31 +1742,42 @@
                 autoCheckPrep('prep-1');
                 autoCheckPrep('prep-2');
                 autoCheckPrep('prep-3');
-                notifyUser('노트북이 열리면 우측 상단 ⋮ → 사본 만들기를 눌러 주세요.');
+                showToast('노트북이 열리면 우측 상단 ⋮ → 사본 만들기를 눌러 주세요.');
               }
             } catch (err) {
               console.error('파일 액션 오류:', err);
-              notifyUser('링크를 여는 중 문제가 발생했습니다. 주소를 다시 확인해 주세요.');
+              showToast('링크를 여는 중 문제가 발생했습니다. 주소를 다시 확인해 주세요.');
             }
           });
         });
       }
 
       /* -----------------------------------------------------------
-       * 9. 앱 실행 (DOMContentLoaded)
+       * 9. 앱 실행 (DOMContentLoaded 안전 초기화)
        * ----------------------------------------------------------- */
-      document.addEventListener('DOMContentLoaded', () => {
-        loadState();
-        initControls();
-        initChecklists();
-        initPrepActions();
-        renderSingleDynamicPrompts();
-        renderPractice1();
-        renderPractice3();
-        renderPractice5();
-        renderStep4();
-        renderStep3();
-      });
+      function initApp() {
+        try {
+          loadState();
+          initControls();
+          initChecklists();
+          initPrepActions();
+          renderSingleDynamicPrompts();
+          renderPractice1();
+          renderPractice3();
+          renderPractice5();
+          renderStep4();
+          renderStep3();
+        } catch (err) {
+          console.error('페이지 초기화 오류:', err);
+          showToast('화면 로딩 중 오류가 발생했습니다. 새로고침해 주세요.');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>
